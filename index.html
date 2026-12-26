@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchPredict 分析日曆</title>
+<meta name="claude:search" content="足球賽前分析卡合集：本週末 14 個歐洲聯賽每場比賽的完整分析卡，包括重點摘要、紅綠燈警告、攻防實力、近況、入球分佈、模型對市場、主客場、聯賽與球隊風格、效率指標和數據來源。先在列表按日期和聯賽找比賽，點擊打開整張卡。">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0b0b10;--mut:#5b5f66;--g:#00a862;--mist:#eafaf2;--line:#e3e6ea;--red:#c0362c}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;line-height:1.2}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 12px}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.xpc{display:inline-block;font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid #b9c2ca;color:#3d4750;background:#fff;margin-left:5px;font-weight:500}.xpc.win{border-color:var(--g);color:var(--g)}.xpc.lose{border-color:var(--red);color:var(--red)}.xpc.push{color:#8d969e}.okc.lowp{opacity:.72}
+.warn{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;color:#111;background:repeating-linear-gradient(135deg,#ffd400 0 8px,#ffe766 8px 16px);border:1.5px solid #111;border-radius:4px;padding:0 6px;vertical-align:middle}
+.tsep{color:#b9c0c6;margin:0 2px 0 8px}
+.tip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:6px;border:1px solid #9aa3ab;color:#2b333a;background:#fff;margin-left:5px;font-weight:500;vertical-align:middle}
+.tip.star{background:#1f2a33;border-color:#1f2a33;color:#fff;font-weight:600}
+.tip.win{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.tip.push{background:#a9b0b6;border-color:#a9b0b6;color:#fff;font-weight:600}.tip.lose{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.tip.star.win{background:var(--g);border-color:var(--g);color:#fff}.tip.star.push{background:#a9b0b6;border-color:#a9b0b6;color:#fff}.tip.star.lose{background:var(--red);border-color:var(--red);color:#fff}
+.dots.il{display:inline-flex;vertical-align:middle;margin:0 2px}.dots.il i{width:9px;height:9px}
+.ev i{background:var(--red)!important}.ev i.y{background:var(--g)!important}.ev i.n{background:#a9b0b6!important}
+.dots i{background:var(--red)!important}.dots i.g{background:var(--g)!important}.dots i.yw{background:#bfeed6!important;box-shadow:inset 0 0 0 1px #8fd8b3}.dots i.x{background:#e3e6ea!important}
+.lgd{font-size:13px;color:var(--mut);margin:4px 0 10px}.lgd summary{cursor:pointer;font-weight:600;color:var(--ink)}.lgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:10px 28px;margin-top:8px}.ls{border:1px solid var(--line);border-radius:8px;padding:6px 10px}.lh{font-weight:700;color:var(--ink);margin-bottom:2px}.lr{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:10px;padding:3px 0;line-height:1.45}.lk{display:flex;flex-wrap:wrap;gap:4px;align-items:center;color:var(--ink)}.lk .warn,.lk .tip{margin:0}.lk .ev{margin:0}.lk .dots.il{margin:0 3px 0 0}
+.lgb{position:fixed;left:18px;bottom:22px;z-index:50;background:#1f2a33;color:#fff;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.lgp{position:fixed;left:18px;bottom:74px;z-index:51;width:min(980px,calc(100vw - 36px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:12px 14px;font-size:13px;color:var(--mut)}.lgp[hidden]{display:none}.lgt{font-weight:700;color:var(--ink);margin-bottom:6px}.lgx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:16px;cursor:pointer;color:var(--mut)}
+.rvb{background:#eef3f8;border-color:#c9d6e3;color:#2b3f55;font-weight:600}.rvn{color:var(--mut)}
+.rcb{position:fixed;left:18px;bottom:70px;z-index:50;background:#00a862;color:#fff;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.rcp{position:fixed;left:18px;bottom:170px;z-index:51;width:min(820px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:12px 14px;font-size:13px}.rcp[hidden]{display:none}.rcn{color:var(--mut);margin:0 0 8px}.rct{width:100%;border-collapse:collapse;margin:6px 0 12px}.rct caption{text-align:left;font-weight:700;padding:4px 0}.rct th,.rct td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.rct th{color:var(--mut);font-weight:600}.rct .pos{color:var(--g);font-weight:600}.rct .neg{color:var(--red);font-weight:600}
+.myb{position:fixed;left:18px;bottom:118px;z-index:50;background:#1f5fae;color:#fff;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.myp{bottom:170px}.myp .tip{margin:2px 4px 2px 0}
+</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-26 11:47（德國時間）</div>
+<style>
+.top{background:var(--g);color:#fff;padding:22px 0 18px}
+.top h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px}
+.top p{margin:0;opacity:.95}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ctl button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.ctl input{flex:1 1 160px}
+</style>
+<header class="top"><div class="w"><h1>PitchPredict 分析日曆</h1><p>每天開賽前生成的分析卡按日期存放。點日子看當天全部比賽；已完場的比賽會顯示賽果，以及當日候選有沒有中。賽果先取自 football-data；未有的話，用每日檢討已在網上核實（至少 2 個來源）的比分，並標明「網上核實」。</p></div></header>
+<style>
+.calh{display:flex;align-items:center;gap:8px;padding:14px 0 8px}
+.calh h2{flex:1;margin:0;font-size:24px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-bottom:10px}
+.cal .wd{font-size:13px;color:var(--mut);text-align:center;padding:4px 0}
+.cal a,.cal span.e{display:flex;flex-direction:column;gap:2px;min-height:78px;border:1px solid var(--line);border-radius:8px;padding:5px 6px;color:inherit;text-decoration:none;font-size:12px;line-height:1.25}
+.cal span.e{color:#b6bcc2;background:#fbfbfc}
+.cal a{background:var(--mist);border-color:#bfe9d4}
+.cal a:hover{border-color:var(--g)}
+.cal b{font:500 17px/1.1 "Space Grotesk",sans-serif}
+.cal .td{outline:2px solid var(--ink);outline-offset:-2px}
+.cal .pd{color:#8a5a00}
+.cal .hr{font-weight:600;color:#0a7d4f}
+.cal .out{opacity:.35}
+.calk{color:var(--mut);font-size:13px;padding:0 0 24px}
+.dayh{display:flex;align-items:center;gap:8px;padding:12px 0 4px}
+.dayh h2{flex:1;margin:0;font-size:22px;text-align:center}
+.sum{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.sum table{width:100%;border-collapse:collapse;font-size:14px}
+.sum th,.sum td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+.sum th{background:var(--mist)}
+.sc{font:500 20px/1 "Space Grotesk",sans-serif;white-space:nowrap;text-align:right}
+.sc small{display:block;font:12px Inter,sans-serif;color:var(--mut);margin-top:3px}
+.sc.p{font:13px Inter,sans-serif;color:#8a5a00}
+.ev{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:6px}
+.ev i{font-style:normal;font-size:12px;padding:0 6px;border-radius:6px;color:#fff;background:var(--red)}
+.ev i.y{background:var(--g)}.ev i.h{background:#c98a00}.ev i.n{background:#8d969e}
+.rb{border:2px solid var(--g);border-radius:12px;padding:12px 14px;margin:16px 0 4px;background:var(--mist)}
+.rb h2{margin:0 0 6px;font-size:21px}
+.rb .big{font:500 34px/1.1 "Space Grotesk",sans-serif}
+.rb table{border-collapse:collapse;font-size:14px;margin-top:8px;width:100%}
+.rb td,.rb th{padding:5px 6px;border-bottom:1px solid #cfe9dc;text-align:left}
+.rb.p{border-color:#c98a00;background:#fff8e6}
+.card .rb h2,.card .dp h2,.card .csq h2{border:0;padding-top:0;margin-top:0}
+.card{padding-left:16px!important;padding-right:16px!important}
+.undc{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:#5f6b75;background:#eceff1;border:1px solid #c9ced3;border-radius:6px;padding:0 7px;vertical-align:middle}
+.csq{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}.csq h2{margin:0 0 8px;font-size:19px;border:0;padding:0}.csq table{border-collapse:collapse;width:100%;font-size:15px}.csq th,.csq td{padding:8px 6px;text-align:center;border:1px solid #e3e6e9}.csq thead th,.csq tbody th{background:#f3f6f4;font-size:13px}
+.ms a{grid-template-columns:4.2em minmax(0,1fr) auto auto!important}.ms .t{grid-column:1;grid-row:1/3}.ms .n{grid-column:2;grid-row:1}.ms .s{grid-column:2!important;grid-row:2}.ms .sc{grid-column:4;grid-row:1/3}.csw{grid-column:3;grid-row:1/3;align-self:center}@media(max-width:560px){.ms a{grid-template-columns:3.4em minmax(0,1fr) 0 auto!important}.ms .sc{grid-row:1}.csw{grid-column:4;grid-row:2;align-self:start;justify-self:end}.mcs td{width:18px;height:13px;font-size:9.5px}}.csn{font-size:12px;color:var(--mut);max-width:260px;line-height:1.45}.mcs{border-collapse:collapse;font-size:10.5px;line-height:1;font-variant-numeric:tabular-nums}.mcs th{font-weight:400;color:var(--mut);padding:0 3px;font-size:9.5px;height:12px}.mcs td{width:21px;height:14px;padding:0;text-align:center;border:1px solid #fff}
+.vec{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:600;color:#1f4f8f;background:#e8f0fb;border:1px solid #9db9e0;border-radius:6px;padding:0 7px;vertical-align:middle}.vec.win{color:#fff;background:#0a7d4f;border-color:#0a7d4f}.vec.lose{color:#fff;background:#b3261e;border-color:#b3261e}.oc{display:block;margin-top:3px;font-size:12.5px;color:#1f4f8f}.vbox{border:1px solid #9db9e0;background:#f4f8fd;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:14px}#fo[aria-pressed=true]{background:#1f4f8f;color:#fff}
+.okc.win{background:#0a7d4f}.okc.lose{background:#b3261e}.okc.push{background:#8d969e}.okc{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;color:#fff;background:#0a7d4f;border-radius:6px;padding:1px 7px;vertical-align:middle}
+.pick{border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}.pick.y{background:#e3f6ec;border:2px solid #0a7d4f}.pick.n{background:#f3f4f5;border:1px solid #c9ced3;color:#555}
+.cal .sg{font-weight:600;color:#fff;background:#0a7d4f;border-radius:5px;padding:0 4px;align-self:flex-start}
+</style>
+<div id="listv">
+<div id="calv"><div class="w"><div class="calh"><button id="pm" aria-label="上一個月">‹</button><h2 id="mt"></h2><button id="nm" aria-label="下一個月">›</button></div>
+<div class="cal" id="cal"></div>
+<p class="calk">綠色格 = 有分析卡；「★ N」= 當日低風險精選項數，完場後變成「★ 中幾項/N」；「中 6/12」= 已完場 12 場之中，主客和候選中了 6 場；黑框 = 今天。</p></div></div>
+<div id="dayv" hidden>
+<div class="w"><div class="dayh"><button id="tocal">← 日曆</button><h2 id="dt"></h2><button id="pd" aria-label="前一個有分析的日子">‹</button><button id="nd" aria-label="下一個有分析的日子">›</button></div>
+<div id="dsum"></div>
+<div class="ctl"><select id="lg" aria-label="聯賽"></select><button id="fg" aria-pressed="false">只看精選</button><button id="fo" aria-pressed="false" title="只顯示有賠率 1.50–2.40 而市場機率 ≥55% 的選項的比賽。只是篩選顯示，不是經驗證的規則。">賠率 1.50–2.40</button><input id="q" type="search" placeholder="搜尋球隊" aria-label="搜尋球隊"></div></div>
+<style>
+.ms{list-style:none;margin:0;padding:6px 0 30px}
+.ms a{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:56px}
+.ms a:hover{background:var(--mist)}
+.ms .t{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.ms .t{align-self:start;padding-top:2px}.ms .lgt{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--ink)}
+.ms .n{font-weight:600}
+.ms .s{grid-column:2/4;font-size:13px;color:var(--mut)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:6px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--red);display:block}
+.dots i.g{background:var(--g)}.dots i.yw{background:#e0a100}.dots i.x{background:#d5d9dd}
+#st{color:var(--mut);padding:12px 0 0;margin:0}
+</style>
+<div class="w"><p id="st"></p><ul class="ms" id="ms"></ul></div>
+</div>
+</div>
+<div id="cardv" hidden>
+<style>
+.bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.bar .w{display:flex;gap:8px;align-items:center;padding-top:8px;padding-bottom:8px}
+.bar span{flex:1;font-size:14px;color:var(--mut);text-align:center}
+.card{padding:8px 0 40px}
+.card h1{font-size:28px;margin:14px 0 6px}
+.card h2{font-size:21px;margin:28px 0 8px;padding-top:12px;border-top:3px solid var(--g)}
+.card h3{font-size:17px;margin:18px 0 6px}
+.card p{margin:6px 0}
+.card ul{padding-left:1.2em}
+.card .tw{overflow-x:auto;margin:8px 0}
+.card table{border-collapse:collapse;font-size:14px;min-width:100%}
+.card th,.card td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.card th{background:var(--mist);font-weight:600}
+.card details{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.card summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<style>
+.sec{display:grid;gap:14px 24px;border-top:3px solid var(--g);margin-top:26px;padding-top:4px}
+.sec>.txt>h2:first-child{border:0;margin-top:8px;padding-top:0}
+.viz{background:var(--mist);border-radius:12px;padding:14px;align-self:start;font-size:13px}
+.viz h4{margin:0 0 8px;font:600 13px/1.3 Inter,sans-serif;color:var(--mut)}
+.viz .blk+.blk{margin-top:14px}
+@media(min-width:900px){.sec{grid-template-columns:minmax(0,1fr) 340px}.viz{position:sticky;top:64px}}
+@media(max-width:899px){.viz{order:-1}}
+.br{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.4em;gap:6px;align-items:center;margin:3px 0}
+.br .v{text-align:right;font-variant-numeric:tabular-nums}
+.tr{height:12px;background:var(--bg);border-radius:6px;position:relative;overflow:hidden}
+.tr i{position:absolute;top:0;bottom:0;left:0;border-radius:6px}
+.p2 .tr{height:7px}.p2 .tr+.tr{margin-top:2px}
+.cm{background:var(--g)}.ck{background:#8d969e}.cr{background:var(--red)}.cn{background:#b6bcc2}
+.dv{position:relative;height:12px;background:var(--bg);border-radius:6px}
+.dv::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mut)}
+.dv i{position:absolute;top:0;bottom:0}
+.dv b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--red);opacity:.6}
+.lg{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);margin-top:6px}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips span{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;color:#fff;font-weight:600;line-height:1.1;font-size:12px;text-align:center}
+.chips small{font-weight:400;font-size:10.5px;opacity:.95}
+.W{background:var(--g)}.D{background:#8d969e}.L{background:var(--red)}
+.st{display:flex;flex-direction:column;align-items:stretch;gap:3px;height:110px;justify-content:flex-end}
+.hist{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;align-items:end;height:120px}
+.hist div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.hist i{display:block;width:100%;background:var(--g);border-radius:4px 4px 0 0}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.big2 b{display:block;font:500 34px/1.1 "Space Grotesk",sans-serif}
+.lt{display:flex;align-items:center;gap:8px;margin:5px 0}
+.lt i{width:14px;height:14px;border-radius:50%;flex:none}
+.ah{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:6px;align-items:center;margin:2px 0;font-variant-numeric:tabular-nums}
+.ah .tr{display:flex;height:11px}.ah .tr i{position:static;border-radius:0}
+.cs{display:grid;grid-template-columns:2.2em repeat(6,minmax(0,1fr));gap:2px;font-variant-numeric:tabular-nums;text-align:center}
+.cs div{padding:5px 0;border-radius:4px;font-size:11.5px;line-height:1.15}
+.cs .hd{color:var(--mut);font-weight:600;background:none}
+.cs .dg{outline:1px dashed var(--mut);outline-offset:-1px}
+.cs .tp{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.csn{display:flex;justify-content:space-between;color:var(--mut);margin-bottom:4px}
+.dp{border:2px solid var(--ink);border-radius:12px;padding:14px;margin:18px 0 8px}
+.dp.ref{border:1px dashed #8d969e;background:#fafbfc}
+.dp h2{margin:0 0 4px;font-size:21px}
+.dp .note{color:var(--mut);font-size:13px;margin:0 0 10px}
+.dp table{width:100%;border-collapse:collapse;font-size:14px}
+.dp th,.dp td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.dp th{background:var(--mist);font-weight:600;white-space:nowrap}
+.cf{display:inline-block;min-width:3.2em;padding:1px 6px;border-radius:6px;font-weight:600;color:#fff;text-align:center}
+.cf.h{background:var(--g)}.cf.m{background:#c98a00}.cf.l{background:var(--red)}
+.vd{font-weight:600}.vd.r{color:var(--red)}.vd.g{color:var(--g)}
+.alarm{background:#fdecea;color:#7a1d16;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}
+@media(max-width:600px){.dp table,.dp tbody,.dp tr,.dp td{display:block}.dp thead{display:none}.dp tr{padding:8px 0;border-bottom:1px solid var(--line)}.dp td{border:0;padding:2px 0}.dp td::before{content:attr(data-l)"：";color:var(--mut)}}
+.ah.mk{font-weight:600}.ah.mk .tr{outline:2px solid var(--ink);outline-offset:1px}
+</style>
+<div class="bar"><div class="w"><button id="back">← 當日列表</button><span id="pos"></span><button id="prev" aria-label="上一場">‹</button><button id="next" aria-label="下一場">›</button></div></div>
+<article class="w card" id="card"></article>
+</div>
+<script>
+function cnTrend(n){if(!n.ge)return null;const t=n.mu[0]+n.mu[1],k=Math.round(t),g=n.ge,mo=g[k+1]||0,le=100-(g[k]||0),eq=100-mo-le;return {t,k,mo,le,eq,lean:mo>le?'更多':'更少',lp:Math.max(mo,le)}}
+function cnFloor(n){const g=n.ge;if(!g)return `<br>總角球大於：${['8.5','9.5','10.5','11.5'].map((L,i)=>`${L} <b>${n.ov[i].toFixed(0)}%</b>`).join('　')}`;
+const at=q=>{let k=0;for(let i=0;i<g.length;i++)if(g[i]>=q)k=i;return k};const f90=at(90),f80=at(80),md=at(50);
+const pv=L=>{const k=Math.floor(L),hi=g[k+1]!=null?g[k+1]:0;if(L!==k)return hi;const lo=100-(g[k]!=null?g[k]:0);return hi+lo>0?hi/(hi+lo)*100:0};
+const T=cnTrend(n);let o=`<br>總角球預計 <b>${T.t.toFixed(1)}</b> 個：多於 ${T.k} 個 <b>${T.mo.toFixed(0)}%</b>，剛好 ${T.k} 個 ${T.eq.toFixed(0)}%，少於 ${T.k} 個 <b>${T.le.toFixed(0)}%</b> → 傾向<b>${T.lean}</b>`;o+=`<br>角球保底：90% 至少 <b>${f90}</b> 個｜80% 至少 <b>${f80}</b> 個｜一半機會達到 <b>${md}</b> 個（${md} 個或以上 ${g[md].toFixed(0)}%，${md+1} 個或以上 ${g[md+1].toFixed(0)}%）`;
+if(n.pin){const L=n.pin[0],pp=n.pin[1],mm=pv(L);o+=`<br>Pinnacle 角球主盤 ${L}${L===Math.floor(L)?'（剛好 '+L+' 個退款）':''}：大 <b>${pp.toFixed(0)}%</b>／細 ${(100-pp).toFixed(0)}%　｜　模型：大 ${mm.toFixed(0)}%／細 ${(100-mm).toFixed(0)}%${Math.abs(mm-pp)>=8?'　<span style="color:var(--red)">差距大，以莊家為準</span>':''}`}
+return o}
+
+{
+let C=[],st={lg:'',g:false,o:false,q:''},vis=[],D={},DAYS=[],curM='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>v==null?'–':Math.round(v);
+const WD=['一','二','三','四','五','六','日'];
+const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin'}).format(new Date());
+const nowB=()=>today+' '+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());
+const dlabel=d=>{const x=new Date(d+'T12:00:00Z');return `${x.getUTCMonth()+1} 月 ${x.getUTCDate()} 日（週${WD[(x.getUTCDay()+6)%7]}）`};
+const EVC={中:'y',失:'',贏:'y',贏半:'y',走:'n',輸半:'',輸:''};
+const MN={'1X2':'主客和','OU2.5':'大小','AH':'讓球'};
+const PAL=['#f4faf6','#cdebd9','#93d3ae','#3fae74','#0a7d4f'];
+const miniCS=c=>{if(!c.lam)return '';const [lh,la]=c.lam;const pm=l=>{const r=[];let f=1;for(let k=0;k<=10;k++){if(k)f*=k;r.push(Math.exp(-l)*l**k/f)}return r};const h=pm(lh),w=pm(la);const R=c.dc||0;const tau=(i,j)=>i===0&&j===0?1-lh*la*R:i===0&&j===1?1+lh*R:i===1&&j===0?1+la*R:i===1&&j===1?1-R:1;let t=0;h.forEach((x,i)=>w.forEach((y,j)=>t+=x*y*tau(i,j)));
+ const P=[];for(let i=0;i<4;i++){P.push([]);for(let j=0;j<4;j++)P[i].push(h[i]*w[j]*tau(i,j)/t*100)}const flat=P.flat(),mx=Math.max(...flat),top=[...flat].sort((a,b)=>b-a).slice(0,3);
+ const act=c.res?c.res.ft:null;
+ let o='<table class="mcs" title="比分機率（%）：行＝主隊入球、列＝客隊入球"><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th></tr>';
+ for(let i=0;i<4;i++){o+=`<tr><th>${i}</th>`;for(let j=0;j<4;j++){const v=P[i][j],lv=Math.min(4,Math.floor(v/mx*4.999)),isT=top.includes(v),isA=act&&act[0]===i&&act[1]===j;
+  o+=`<td style="background:${PAL[lv]};color:${lv>=3?'#fff':'#1b232b'};${isT?'font-weight:700;':''}${isA?'outline:3px solid #d93025;outline-offset:-3px;':''}" title="${esc(c.h)} ${i}–${j} ${esc(c.a)}：${v.toFixed(1)}%">${v.toFixed(0)}</td>`}o+='</tr>'}
+ return o+'</table>'};
+const dotH=(c,k)=>{const v=(c.sig||{})[k];const l=v?v.lv:'x';const N={'1X2':'主客和','OU2.5':'大小','AH':'讓球'}[k];return `<span class="dots" style="margin:0 3px 0 0"><i class="${l==='g'?'g':l==='y'?'yw':l==='r'?'':'x'}" title="${N}：${v?esc(v.cand+' '+(v.pk!=null?v.pk.toFixed(0)+'%':'')+'｜'+v.why):'沒有數據'}"></i></span>`};
+const veb=c=>(c.ve||[]).filter(v=>v.k==='I2D').map(v=>{const cl=v.res?(v.res==='中'?' win':' lose'):'';return `<span class="okc${cl}" title="已驗證訊號（舊賽季 +3.2 個百分點）${v.res?'｜結果：'+esc(v.res):''}">★ 驗證訊號：意乙和局 ${v.od?'@'+v.od.toFixed(2):''}</span>`}).join('');
+const xph=c=>(c.xp||[]).map(x=>{const r=x.res,cl=r?(['中','贏','贏半'].includes(r)?' win':r==='走'?' push':' lose'):'';
+const tip={'讓球參考':'試行，未證實：盤線 0／±0.5，市場較看好一方'+(x.nl!=null?'；不輸機率（贏或走盤）'+x.nl.toFixed(0)+'%':''),'次級':'次級：賠率 1.70–2.00 中市場機率最高一方（市場只估計約 50–59% 命中）','角球':'Pinnacle 角球線：最接近模型預計總數、Pinnacle 機率 ≥60%；模型對同一方向 '+(x.mp!=null?x.mp.toFixed(0)+'%':'–')}[x.t]||'';
+const extra=x.t==='讓球參考'&&x.nl!=null?`，不輸 ${x.nl.toFixed(0)}%`:x.t==='角球'?`，${x.mp>=55?'模型同意':'模型不同意'}`:'';
+return `<span class="xpc${cl}" title="${esc(tip)}${r?'｜結果：'+esc(r):''}">${esc(x.t)}：${esc(x.lab)} ${x.od?'@'+(+x.od).toFixed(2):''}（${x.pk!=null?(+x.pk).toFixed(0)+'%':''}${extra}）</span>`}).join('');
+const RC=r=>r?(['中','贏','贏半'].includes(r)?' win':r==='走'?' push':' lose'):'';
+const ahSide=c=>{const L=+c.ah[0],h=c.ah[1]>=50,ln=h?L:-L,f=x=>x>0?'+'+x:x===0?'0':String(x);return `讓球 ${h?'主':'客'}${f(ln)}：模型 ${pct(h?c.ah[2]:100-c.ah[2])}%，市場 ${pct(h?c.ah[1]:100-c.ah[1])}%`};
+const sigA=c=>{let o='';if(c.und)o+=`<span class="warn" title="⚠ 市場：主客和無法判斷｜${esc(c.und)}">⚠ 市場 無法判斷 主客和</span>`;
+ (c.nt||[]).forEach(t=>{o+=`<span class="warn" title="${(t[2]||'升班')==='降班'?'上季在高一級聯賽，本季降班到這裡；模型初始評分＝下級聯賽最強 3 隊平均':'上季在低一級聯賽，本季升班到這裡；模型初始評分＝本聯賽最弱 3 隊平均'}。約 10–15 場後才接近真實水平；這場是牠在本聯賽第 ${t[1]} 場。模型方塊和比分表可信度較低，以市場為準。">⚠ ${t[2]||'升班'} ${esc(t[0])} 第${t[1]}場</span>`});
+ (c.ve||[]).filter(v=>v.k==='I2D').forEach(v=>{o+=`<span class="warn" title="舊賽季驗證：意乙的和局比市場估計多約 3 個百分點（全部意乙比賽計，不是每場都會和）。和局 @${v.od?v.od.toFixed(2):'–'}，市場 ${v.pk!=null?v.pk.toFixed(0)+'%':'–'}${v.res?'｜結果：'+esc(v.res):''}">⚠ 意乙和局 偏高</span>`});return o};
+const dotC=lv=>lv==='g'?'g':lv==='y'?'yw':lv==='r'?'':'x';
+const tipsA=c=>{const t=[];const p=c.sig?Object.entries(c.sig).find(([k,v])=>v.ok):null;
+ if(p){const v=p[1];t.push(`<span class="tip star${RC(v.res)}" title="${v.low?'次級精選：賠率低於 1.40｜':'精選：市場 ≥60%｜'}${v.res?'結果：'+esc(v.res):'未有結果'}">★ ${v.low?'次選':'精選'+(v.rank||'')}：${esc(v.cand)} (@${v.od.toFixed(2)}) ${v.pk.toFixed(0)}%</span>`)}
+ (c.xp||[]).forEach(x=>{const od=x.od?'(@'+(+x.od).toFixed(2)+')':'';const lb=String(x.lab).replace(/^(主|客|大|小) /,'$1');const pk=x.pk!=null?(+x.pk).toFixed(0)+'%':'';
+  if(x.t==='次級')t.push(`<span class="tip star${RC(x.res)}" title="次級：賠率 1.70–2.00 中市場機率最高一方（市場只估計約 50–59% 命中）${x.res?'｜結果：'+esc(x.res):''}">★ 次選：${esc(lb)} ${od} ${pk}</span>`);
+  else if(x.t==='讓球參考'){const lv=(c.sig&&c.sig.AH)?c.sig.AH.lv:'x';t.push(`<span class="tip${RC(x.res)}" title="試行（觀察中）：盤線 0／±0.5，市場較看好一方${x.res?'｜結果：'+esc(x.res):''}">讓球：${esc(lb)} ${od} ${pk}${x.nl!=null?' (不輸'+x.nl.toFixed(0)+'%)':''}</span>`)}
+  else if(x.t==='角球')t.push(`<span class="tip${RC(x.res)}" title="Pinnacle 角球線：最接近模型預計總數、Pinnacle 機率 ≥60%；${x.mp>=55?'模型同意':'模型不同意'}，模型對同一方向 ${x.mp!=null?x.mp.toFixed(0)+'%':'–'}${x.res?'｜結果：'+esc(x.res):''}">角球：${esc(lb)} ${od} ${pk}</span>`)});
+ return t.length?`<span class="tsep">｜</span>${t.join('')}`:''};
+const cnLine=n=>{const t=n.mu[0]+n.mu[1];if(!n.ge)return `，總數 ${t.toFixed(1)}`;const L=Math.floor(t)+0.5,ov=n.ge[Math.floor(t)+1]||0;return `，總數 ${t.toFixed(1)}（${ov>=50?'大':'小'}${L} ${Math.max(ov,100-ov).toFixed(0)}%）`};
+const evh=c=>c.ev?`<span class="ev"><b style="font-size:12px;font-weight:600;color:var(--mut);align-self:center">模型：</b>${['1X2','AH','OU2.5'].filter(k=>c.ev[k]).map(k=>`<i class="${EVC[c.ev[k][1]]}" title="${MN[k]}：${esc(c.ev[k][1])}">${esc(c.ev[k][0])}</i>`).join('')}</span>`:'';
+const OLO=1.50,OHI=2.40,OPK=55;
+const vec=c=>(c.ve||[]).map(v=>{const cl=v.res?(v.res==='中'?' win':' lose'):'';return `<span class="vec${cl}" title="歷史驗證通過（2012–2019 及近年）：${v.k==='I2D'?'意乙和局多於市場預期':'這支熱門球隊的勝率高於市場預期'}。用最高賠率才有優勢。${v.res?'結果：'+v.res:''}">✔ ${esc(v.t)}：${esc(v.cand)} ${v.od?v.od.toFixed(2):''}${v.mx?'／最高 '+v.mx.toFixed(2):''}</span>`}).join('');
+const opts=c=>{const o=[];for(const [k,v] of Object.entries(c.sig||{}))if(v.od>=OLO&&v.od<=OHI&&v.pk>=OPK)o.push({lab:v.cand,od:v.od,mx:v.mx,pk:v.pk,res:v.res});return o};
+const OKN={'1X2':'主客和','OU2.5':'大小','AH':'讓球'};const okc=c=>{const p=c.sig?Object.entries(c.sig).find(([k,v])=>v.ok):null;if(!p)return '';const r=p[1].res,cl=r?(['中','贏','贏半'].includes(r)?' win':r==='走'?' push':' lose'):'';return `<span class="okc${cl}${p[1].low?' lowp':''}" title="${p[1].low?'賠率低於 1.40，列為次級｜':''}${r?'結果：'+esc(r):'未有結果'}">★ ${p[1].low?'次級精選':'精選'} ${p[1].rank||''}：${esc(p[1].cand)}${p[1].od?' @'+p[1].od.toFixed(2):''}</span>`};
+function cal(){
+ const [y,m]=curM.split('-').map(Number);$('mt').textContent=`${y} 年 ${m} 月`;
+ const first=new Date(Date.UTC(y,m-1,1)),off=(first.getUTCDay()+6)%7,nd=new Date(Date.UTC(y,m,0)).getUTCDate();
+ let o=WD.map(w=>`<div class="wd">${w}</div>`).join('');
+ for(let i=0;i<off;i++)o+='<span class="e out"></span>';
+ for(let d=1;d<=nd;d++){const k=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`,v=D[k],td=k===today?' td':'';
+  if(!v){o+=`<span class="e${td}"><b>${d}</b></span>`;continue}
+  const r=v.filter(c=>c.res),h=r.filter(c=>c.ev&&c.ev['1X2']&&c.ev['1X2'][1]==='中').length;
+  const ns=v.filter(c=>c.sig&&Object.values(c.sig).some(x=>x.ok)).length;o+=`<a class="${td.trim()}" href="#d${k}"><b>${d}</b><span>${v.length} 場</span>${ns?(()=>{const pk=v.flatMap(c=>Object.values(c.sig||{}).filter(x=>x.ok&&x.res));const w=pk.filter(x=>['中','贏','贏半'].includes(x.res)).length;return pk.length?`<span class="sg">★ ${w}/${pk.length}</span>`:`<span class="sg">★ ${ns}</span>`})():''}${r.length?`<span class="hr">中 ${h}/${r.length}</span>`:(k<today?'<span class="pd">等賽果</span>':'')}</a>`}
+ $('cal').innerHTML=o;
+ const mi=[...new Set(DAYS.map(d=>d.slice(0,7)))];
+ $('pm').disabled=!DAYS.some(d=>d.slice(0,7)<curM);$('nm').disabled=!DAYS.some(d=>d.slice(0,7)>curM)&&curM>=today.slice(0,7);
+}
+const shiftM=n=>{let [y,m]=curM.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}curM=`${y}-${String(m).padStart(2,'0')}`;cal()};
+function daySum(v){return (v[0]&&v[0].rv?'<div class="sum rvb">🔍 賽果分析檢視：用現行方法事後補做（只用比賽日之前的數據及賽前賠率），不是賽前發出的貼士。</div>':'')+daySum0(v)}
+function daySum0(v){const r=v.filter(c=>c.res);if(!r.length)return `<div class="sum">${v.length} 場分析，${v[0].date<today?'全部等賽果（第二天早上 07:30 左右更新）':v[0].date===today?'今天的比賽；賽果會在明早 07:30 左右更新':'未開賽'}。</div>`;
+ const row=(lab,k)=>{const x=r.filter(c=>c.ev&&c.ev[k]);if(!x.length)return'';const w=x.filter(c=>['中','贏','贏半'].includes(c.ev[k][1])).length,ps=x.filter(c=>c.ev[k][1]==='走').length;
+  const g=x.filter(c=>c.L[['1X2','OU2.5','AH'].indexOf(k)]==='綠'),gw=g.filter(c=>['中','贏','贏半'].includes(c.ev[k][1])).length;
+  return `<tr><td>${lab}</td><td>${w} / ${x.length}${ps?`（走 ${ps}）`:''}</td><td>${g.length?`${gw} / ${g.length}`:'–'}</td></tr>`};
+ const mm=r.filter(c=>c.mk),a=mm.filter(c=>c.mk[0]).length,b=mm.filter(c=>c.mk[1]).length;
+ return `<div class="sum"><b>已完場 ${r.length} / ${v.length} 場</b><div class="scroll"><table><thead><tr><th>候選</th><th>全部命中</th><th>S1 綠燈命中</th></tr></thead><tbody>${row('主客和','1X2')}${row('大小 2.5','OU2.5')}${row('讓球（贏或贏半）','AH')}${(()=>{const pk=r.flatMap(c=>Object.values(c.sig||{}).filter(x=>x.ok&&x.res));if(!pk.length)return '';const w=pk.filter(x=>['中','贏','贏半'].includes(x.res)).length;return `<tr style="font-weight:600"><td>★ 低風險精選</td><td>${w} / ${pk.length}</td><td>–</td></tr>`})()}</tbody></table></div><p class="note" style="margin:6px 0 0;font-size:13px;color:var(--mut)">主客和方向：模型最高機率猜中 ${a} / ${mm.length}；市場最高機率猜中 ${b} / ${mm.length}。${(()=>{const dd=mm.filter(c=>!c.und);return `其中「可判斷」的 ${dd.length} 場：模型猜中 ${dd.filter(c=>c.mk[0]).length}、市場猜中 ${dd.filter(c=>c.mk[1]).length}；「無法判斷」的 ${mm.length-dd.length} 場不計方向。`})()}</p></div>`}
+function list(){
+ const day=location.hash.slice(2),v=D[day]||[];
+ $('dt').textContent=dlabel(day);const i=DAYS.indexOf(day);
+ $('pd').disabled=i<=0;$('nd').disabled=i<0||i>=DAYS.length-1;
+ $('pd').onclick=()=>{if(i>0)location.hash='d'+DAYS[i-1]};$('nd').onclick=()=>{if(i<DAYS.length-1)location.hash='d'+DAYS[i+1]};
+ const lgs=[...new Map(v.map(c=>[c.lg,c.lgn])).entries()].sort();if(st.lg&&!lgs.some(x=>x[0]===st.lg))st.lg='';
+ $('lg').innerHTML='<option value="">全部聯賽</option>'+lgs.map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
+ $('lg').value=st.lg;$('fg').setAttribute('aria-pressed',st.g);$('fo').setAttribute('aria-pressed',st.o);
+ $('dsum').innerHTML=v.length?daySum(v):'';
+ const q=st.q.trim().toLowerCase();
+ vis=v.filter(c=>(!st.lg||c.lg===st.lg)&&(!st.g||(c.sig&&Object.values(c.sig).some(x=>x.ok)))&&(!st.o||opts(c).length)&&(!q||(c.h+' '+c.a).toLowerCase().includes(q)));
+ $('ms').innerHTML=vis.map(c=>`<li><a href="#m${c.id}"><span class="t">${esc(c.time)}<b class="lgt">${esc(c.lgn)}</b></span><span class="n">${esc(c.h)} – ${esc(c.a)}${sigA(c)}${evh(c)}${tipsA(c)}</span>${c.res?`<span class="sc">${c.res.ft.join('–')}${c.res.ht?`<small>半場 ${c.res.ht.join('–')}</small>`:''}${c.res.src==='web'?'<small>網上核實</small>':''}</span>`:`<span class="sc p">${(c.date+' '+(c.time||'23:59'))<nowB()?'等賽果':'未開賽'}</span>`}<span class="s">${dotH(c,'1X2')}主客和：模型 ${c.m?c.m.map(pct).join('/'):'–'}，市場 ${c.k?c.k.map(pct).join('/'):'–'}${c.ah&&c.ah[1]!=null?`｜${dotH(c,'AH')}${ahSide(c)}`:''}${c.ou?`｜${dotH(c,'OU2.5')}大2.5：模型 ${pct(c.ou[0])}%，市場 ${pct(c.ou[1])}%`:''}<br>${c.cn?`角球：模型 主 ${c.cn.mu[0].toFixed(1)} 客 ${c.cn.mu[1].toFixed(1)}${cnLine(c.cn)}，${c.cn.w[0]>=c.cn.w[2]?'主':'客'}多 ${Math.max(c.cn.w[0],c.cn.w[2]).toFixed(0)}%${c.cn.act?`（實際 <b style="color:#222">${c.cn.act[0]}–${c.cn.act[1]}，總數 ${c.cn.act[0]+c.cn.act[1]}</b>）`:''}`:''}${st.o?`<span class="oc">賠率 1.50–2.40（市場 ≥55%）：${opts(c).map(x=>`${esc(x.lab)} ${x.od.toFixed(2)}${x.mx?'／最高 '+x.mx.toFixed(2):''}（市場 ${x.pk.toFixed(0)}%）`).join('；')}</span>`:''}</span><span class="csw">${miniCS(c)}</span></a></li>`).join('')||'<li style="padding:20px 0;color:var(--mut)">這天沒有符合篩選的比賽。</li>';
+ $('st').innerHTML=v.length?`<button type="button" class="lgb" onclick="const p=this.nextElementSibling;p.hidden=!p.hidden">ⓘ 圖例</button><div class="lgp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">圖例</div><div class="lgg"><div class="ls"><div class="lh">訊號</div><div class="lr"><span class="lk"><span class="warn">⚠ 市場 無法判斷 主客和</span></span><span class="lt">市場最高結果 &lt;45%，或第一、二位相差 &lt;5%</span></div><div class="lr"><span class="lk"><span class="warn">⚠ 意乙和局 偏高</span></span><span class="lt">舊賽季：意乙和局比市場估計多約 3%</span></div><div class="lr"><span class="lk"><span class="warn">⚠ 升班／降班 球隊 第n場</span></span><span class="lt">升班＝上季在低一級聯賽；降班＝上季在高一級聯賽；本季在此聯賽未滿 15 場，模型評分只是估計，以市場為準</span></div></div><div class="ls"><div class="lh">貼士</div><div class="lr"><span class="lk"><span class="tip star">★ 精選</span></span><span class="lt">市場 ≥60%，賠率 ≥1.40（數字＝編號）</span></div><div class="lr"><span class="lk"><span class="tip star">★ 次選</span></span><span class="lt">賠率 &lt;1.40 的精選，或賠率 1.70–2.00 中市場最看好一方</span></div><div class="lr"><span class="lk"><span class="tip">讓球</span></span><span class="lt">盤線 0／±0.5，市場與模型同方向才給，觀察中；盤線 0 附不輸機率</span></div><div class="lr"><span class="lk"><span class="tip">角球</span></span><span class="lt">Pinnacle 角球線 ≥60%</span></div></div><div class="ls"><div class="lh">顏色</div><div class="lr"><span class="lk"><span class="ev"><i class="y">主勝</i></span></span><span class="lt">「模型：」方塊＝模型看法</span></div><div class="lr"><span class="lk"><span class="tip win">中</span><span class="tip push">走</span><span class="tip lose">不中</span></span><span class="lt">賽果（模型方塊及貼士）</span></div><div class="lr"><span class="lk"><span class="tip star">未有結果</span></span><span class="lt">深色／白框＝未有結果</span></div><div class="lr"><span class="lk"><span class="dots il"><i class="g"></i></span><span class="dots il"><i class="yw"></i></span><span class="dots il"><i></i></span></span><span class="lt">市場把握：≥60%／50–60%／&lt;50%</span></div></div><div class="ls"><div class="lh">其他</div><div class="lr"><span class="lk">角球（第三行）</span><span class="lt">模型預計主／客角球及總數；括號＝最近的 .5 線；主多＝主隊角球較多的機會</span></div><div class="lr"><span class="lk">比分表</span><span class="lt">行＝主隊入球，列＝客隊入球，數字＝機率 %，紅框＝實際比分</span></div></div></div></div>`:'這天沒有分析卡。';
+ try{localStorage.setItem('pc_f2',JSON.stringify(st))}catch(e){}
+}
+const incH=c=>{const r=c.res;let o=`<p style="margin:6px 0 0;font-size:13px;color:var(--mut)">比分來源：${r.src==='web'?'網上核實（至少 2 個來源一致；football-data 更新後會自動換成其數據）':'football-data'}</p>`;const j=r.inc;if(!j)return o;
+ const ev=[];const add=(arr,t)=>(arr||[]).forEach(x=>ev.push([String(x.min??x.minute??''),t,x.team||'',x.player||'',x.verified===false?'（未核實）':'']));
+ add(j.goals,'⚽ 入球');add(j.penalties,'🎯 十二碼');add(j.own_goals,'🔄 烏龍');add(j.red_cards,'🟥 紅牌');add(j.late_goals,'⏱ 補時入球');
+ const mn=s=>{const m=String(s).match(/(\d+)(?:\+(\d+))?/);return m?(+m[1])+(m[2]?+m[2]/100:0):999};ev.sort((a,b)=>mn(a[0])-mn(b[0]));
+ if(ev.length)o+=`<div class="scroll"><table><thead><tr><th>分鐘</th><th>事件</th><th>球隊</th><th>球員</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${esc(e[0])}</td><td>${e[1]}${esc(e[4])}</td><td>${esc(e[2])}</td><td>${esc(e[3])}</td></tr>`).join('')}</tbody></table></div>`;
+ else o+='<p style="margin:6px 0 0;font-size:13px;color:var(--mut)">沒有已記錄的十二碼、烏龍、紅牌或補時入球。</p>';
+ if(j.verdict)o+=`<p style="margin:6px 0 0;font-size:14px"><b>賽後檢討結論：</b>${esc(j.verdict)}</p>`;
+ if(j.sources&&j.sources.length)o+=`<p style="margin:4px 0 0;font-size:13px">來源：${j.sources.slice(0,4).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${i+1}</a>`).join('、')}</p>`;
+ return o};
+function csBox(c){if(!c.lam)return;const a=document.getElementById('card');const [lh,la]=c.lam;
+ const pm=l=>{const r=[];let f=1;for(let k=0;k<=10;k++){if(k)f*=k;r.push(Math.exp(-l)*l**k/f)}return r};const h=pm(lh),w=pm(la);
+ let t=0;const g=h.map(x=>w.map(y=>{t+=x*y;return x*y}));const P=(i,j)=>g[i][j]/t*100;
+ const cells=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)cells.push(P(i,j));const top=[...cells].sort((x,y)=>y-x).slice(0,3);
+ let inn=0;cells.forEach(v=>inn+=v);
+ const col=v=>{const k=Math.min(1,v/14);return `rgba(10,125,79,${(0.08+0.55*k).toFixed(2)})`};
+ let o=`<section class="csq"><h2>比分機率（4×4）</h2><div class="scroll"><table><thead><tr><th>主＼客</th>${[0,1,2,3].map(j=>`<th>${esc(c.a)} ${j}</th>`).join('')}</tr></thead><tbody>`;
+ for(let i=0;i<4;i++){o+=`<tr><th>${esc(c.h)} ${i}</th>`;for(let j=0;j<4;j++){const v=P(i,j);o+=`<td style="background:${col(v)};${top.includes(v)?'font-weight:700;outline:2px solid #0a7d4f;outline-offset:-2px':''}">${v.toFixed(1)}%</td>`}o+='</tr>'}
+ o+=`</tbody></table></div><p class="note" style="font-size:13px;color:var(--mut)">按模型預期入球 ${lh.toFixed(2)}／${la.toFixed(2)} 計算（原始模型，與 S1 相同）。粗框 = 機率最高的 3 個比分。表內 16 個比分合共 ${inn.toFixed(0)}%，其餘比分（任何一隊入 4 球或以上）${(100-inn).toFixed(0)}%。${c.res?`實際比分：<b>${c.res.ft.join('–')}</b>`:''}</p></section>`;
+ const dp=a.querySelector('section.dp');const box=document.createElement('div');box.innerHTML=o;(dp||a.querySelector('.sec')).after(box.firstElementChild)}
+function resBox(c){const a=document.getElementById('card');const b=document.createElement('section');
+ if(!c.res){b.className='rb p';b.innerHTML=`<h2>賽果</h2><p style="margin:0">${c.date<today?'等賽果：football-data 未更新這場的比分。':'未開賽。'}</p>`}
+ else{const R={中:'✅ 中',失:'❌ 失',贏:'✅ 贏',贏半:'✅ 贏半',走:'➖ 走盤（退本）',輸半:'❌ 輸半',輸:'❌ 輸'};
+  const rows=['1X2','OU2.5','AH'].map((k,i)=>`<tr><td>${{'1X2':'主客和','OU2.5':'大小 2.5','AH':'讓球'}[k]}</td><td>${c.ev&&c.ev[k]?esc(c.ev[k][0]):'無候選'}</td><td>${c.L[i]==='綠'?'綠燈':c.L[i]==='無'?'無燈':'紅燈'}</td><td>${c.ev&&c.ev[k]?R[c.ev[k][1]]:'–'}</td></tr>`).join('');
+  b.className='rb';b.innerHTML=`<h2>賽果</h2><div class="big">${esc(c.h)} ${c.res.ft[0]} – ${c.res.ft[1]} ${esc(c.a)}</div>${c.res.ht?`<div style="color:var(--mut)">半場 ${c.res.ht.join('–')}</div>`:''}<div class="scroll"><table><thead><tr><th>盤口</th><th>賽前候選</th><th>燈號</th><th>結果</th></tr></thead><tbody>${rows}</tbody></table></div>${incH(c)}${c.mk?`<p style="margin:6px 0 0;font-size:13px;color:var(--mut)">主客和方向：模型最高機率${c.mk[0]?'猜中':'猜錯'}；市場最高機率${c.mk[1]?'猜中':'猜錯'}。</p>`:''}`}
+ const t=a.querySelector('section.dp')||a.querySelector('.sec');if(t)t.before(b);else a.append(b)}
+
+const P=v=>parseFloat(String(v).replace(/[%+]/g,''));
+const tb=t=>{const r=[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));return{h:r[0],r:r.slice(1)}};
+const col=(T,n)=>T.h.indexOf(n);
+const bar=(lab,v,max,cls,txt)=>`<div class="br"><span>${esc(lab)}</span><span class="tr"><i class="${cls}" style="width:${Math.max(0,Math.min(100,v/max*100))}%"></i></span><span class="v">${txt??v}</span></div>`;
+const pair=(lab,a,b,max,u='%')=>`<div class="br p2"><span>${esc(lab)}</span><span><span class="tr" style="display:block"><i class="cm" style="width:${a/max*100}%"></i></span><span class="tr" style="display:block"><i class="ck" style="width:${b/max*100}%"></i></span></span><span class="v">${a}${u}<br><span style="color:var(--mut)">${b}${u}</span></span></div>`;
+const LG=(a,b)=>`<div class="lg"><span style="--c:var(--g)">${a}</span><span style="--c:#8d969e">${b}</span></div>`;
+const dvb=(lab,v,max,th)=>{const w=Math.min(50,Math.abs(v)/max*50);const pos=v>=0;const mk=th?`<b style="left:${50+th/max*50}%"></b><b style="left:${50-th/max*50}%"></b>`:'';return `<div class="br"><span>${esc(lab)}</span><span class="dv">${mk}<i class="${pos?'cm':'cr'}" style="${pos?'left:50%':'right:50%'};width:${w}%;border-radius:${pos?'0 6px 6px 0':'6px 0 0 6px'}"></i></span><span class="v">${v>0?'+':''}${v}</span></div>`};
+const blk=(h,b)=>`<div class="blk"><h4>${esc(h)}</h4>${b}</div>`;
+const csGrid=()=>{const m=document.getElementById('card').textContent.match(/模型預期入球（主／客）：([\d.]+)／([\d.]+)/);if(!m)return'';
+ const pm=l=>{const a=[];let f=1;for(let k=0;k<=10;k++){if(k)f*=k;a.push(Math.exp(-l)*l**k/f)}return a};const h=pm(+m[1]),a=pm(+m[2]);
+ let tot=0;for(const x of h)for(const y of a)tot+=x*y;
+ const N=5,g=[...Array(N+1)].map(()=>Array(N+1).fill(0));
+ h.forEach((x,i)=>a.forEach((y,j)=>{g[Math.min(i,N)][Math.min(j,N)]+=x*y/tot}));
+ const mx=Math.max(...g.flat());let top=[0,0];g.forEach((r,i)=>r.forEach((v,j)=>{if(v===mx)top=[i,j]}));
+ const lb=k=>k===N?N+'+':k;let o='<div class="csn"><span>↓ 主隊入球</span><span>客隊入球 →</span></div><div class="cs"><div class="hd"></div>'+g[0].map((_,j)=>`<div class="hd">${lb(j)}</div>`).join('');
+ g.forEach((r,i)=>{o+=`<div class="hd">${lb(i)}</div>`+r.map((v,j)=>{const al=Math.max(.06,v/mx);return `<div class="${i===j?'dg ':''}${i===top[0]&&j===top[1]?'tp':''}" style="background:rgba(0,168,98,${al.toFixed(2)});color:${al>.55?'#fff':'inherit'}">${(v*100).toFixed(1)}</div>`}).join('')});
+ let hw=0,dr=0,aw=0;g.forEach((r,i)=>r.forEach((v,j)=>{if(i>j)hw+=v;else if(i===j)dr+=v;else aw+=v}));
+ return blk('比分分佈（%）：深色 = 較可能，粗框 = 最可能，虛線 = 和局',o+`</div><div class="lg" style="margin-top:8px">對角線左下 = 主勝 ${(hw*100).toFixed(1)}%｜對角線 = 和局 ${(dr*100).toFixed(1)}%｜右上 = 客勝 ${(aw*100).toFixed(1)}%</div><div class="lg">此圖是 S1 使用的原始模型（獨立 Poisson）。Dixon–Coles 修正後的版本見頁頂「參考資料」。</div>`)};
+const VZ={
+'重點摘要'(s){const x=s.textContent;let o='';const m=x.match(/1X2 模型（主／和／客）：([\d.]+)%／([\d.]+)%／([\d.]+)%；市場Shin：([\d.]+)%／([\d.]+)%／([\d.]+)%/);
+ if(m){o+=blk('主客和：模型 對 市場',['主勝','和局','客勝'].map((l,i)=>pair(l,+m[i+1],+m[i+4],100)).join('')+LG('模型','市場'))}
+ const u=x.match(/大2.5 模型：([\d.]+)%；市場Shin：([\d.]+)%/);if(u)o+=blk('大 2.5',pair('大 2.5',+u[1],+u[2],100));
+ const l=x.match(/模型預期入球（主／客）：([\d.]+)／([\d.]+)/);if(l)o+=blk('模型預期入球',`<div class="big2"><div><b>${l[1]}</b>主隊</div><div><b>${l[2]}</b>客隊</div></div>`);return o},
+'紅綠燈'(s){const hs=[...s.querySelectorAll('h3')];return blk('三個盤口的燈',hs.map(h=>{const g=/綠燈/.test(h.textContent);let n=0,e=h.nextElementSibling;while(e&&e.tagName!=='H3'){if(/^警告/.test(e.textContent))n++;e=e.nextElementSibling}
+ return `<div class="lt"><i class="${g?'W':'L'}"></i><span>${esc(h.textContent)}${g?'':`　<b>${n} 個警告</b>`}</span></div>`}).join(''))},
+'攻防實力'(s){const T=tb(s.querySelector('table'));const l=s.textContent.match(/主隊 ([\d.]+)、客隊 ([\d.]+)/);let o='';
+ if(l)o+=blk('預期入球 λ',bar(T.r[0][0],+l[1],3,'cm',l[1])+bar(T.r[1][0],+l[2],3,'ck',l[2]));
+ const ks=['攻擊G','防守G','攻擊X','防守X'];o+=blk('評分（0 = 聯賽平均，右 = 較強）',T.r.map(r=>`<div style="margin-top:6px;font-weight:600">${esc(r[0])}　積分排第 ${esc(r[2])}</div>`+ks.map(k=>dvb(k,P(r[col(T,k)]),1)).join('')).join(''));return o},
+'近況'(s){let o='';for(const h of s.querySelectorAll('h3')){const ts=[];let e=h.nextElementSibling;while(e&&e.tagName!=='H3'){if(e.matches('.tw'))ts.push(e.querySelector('table'));e=e.nextElementSibling}
+ const ch=T=>{const a=col(T,'勝和負'),b=col(T,'比分');return `<div class="chips">${T.r.slice().reverse().map(r=>`<span class="${{勝:'W',和:'D',負:'L'}[r[a]]||'D'}">${esc(r[a])}<small>${esc(r[b])}</small></span>`).join('')}</div>`};
+ const lab=[...h.parentNode.querySelectorAll('strong')];o+=blk(h.textContent.replace(/（.*/,''),(ts[0]?`<div style="margin-bottom:4px">全部近 6 場（左舊右新）</div>`+ch(tb(ts[0])):'')+(ts[1]?`<div style="margin:8px 0 4px">${/主場/.test(ts[1].closest('.tw').previousElementSibling?.textContent||'')?'主場':'客場'}近 6 場</div>`+ch(tb(ts[1])):''))}return o},
+'入球分佈'(s){const T=[...s.querySelectorAll('table')].map(tb);let o=csGrid();const g=T.find(t=>t.h[0]==='總入球');
+ if(g){const mx=Math.max(...g.r.map(r=>P(r[1])));o+=blk('總入球分佈',`<div class="hist">${g.r.map(r=>`<div><span>${P(r[1]).toFixed(0)}%</span><i style="height:${P(r[1])/mx*85}%"></i><span>${esc(r[0])}</span></div>`).join('')}</div>`)}
+ const u=T.find(t=>t.h[0]==='球數線');if(u)o+=blk('大球機率',u.r.map(r=>bar('大 '+r[0],P(r[1]),100,'cm',r[1])).join(''));
+ const sc=T.find(t=>t.h[0]==='比分');if(sc)o+=blk('最可能比分',sc.r.map(r=>bar(r[0],P(r[1]),20,'ck',r[1])).join(''));
+ const ah=T.find(t=>t.h[0]==='主隊盤線');if(ah){const mk=(document.getElementById('card').textContent.match(/市場讓球盤線：(-?[\d.]+)/)||[])[1];
+ o+=blk('讓球：主隊 贏／走／輸（框 = 市場盤線）',ah.r.map(r=>`<div class="ah${mk!=null&&+r[0]===+mk?' mk':''}"><span>${esc(r[0])}</span><span class="tr"><i class="cm" style="width:${P(r[2])}%"></i><i class="cn" style="width:${P(r[3])}%"></i><i class="cr" style="width:${P(r[4])}%"></i></span></div>`).join('')+`<div class="lg"><span style="--c:var(--g)">贏</span><span style="--c:#b6bcc2">走</span><span style="--c:var(--red)">輸</span></div>`)}return o},
+'模型對市場'(s){return [...s.querySelectorAll('h3')].map(h=>{const t=h.nextElementSibling?.querySelector?.('table')||h.nextElementSibling?.nextElementSibling?.querySelector?.('table');if(!t)return'';const T=tb(t);
+ return blk(h.textContent,T.r.map(r=>pair(r[0],P(r[col(T,'模型')]),P(r[col(T,'市場Shin')]),100)).join(''))}).join('')+LG('模型','市場')},
+'主客場'(s){const T=tb(s.querySelector('table'));return blk('場均積分',T.r.map(r=>bar(r[0]+' '+r[2],P(r[4]),3,r[2]==='主場'?'cm':'ck',r[4])).join(''))+blk('場均入球 / 失球',T.r.map(r=>pair(r[0].slice(0,8)+' '+r[2],P(r[5]),P(r[6]),3,'')).join('')+LG('入球','失球'))},
+'聯賽風格'(s){const T=tb(s.querySelector('table'));const a=T.r[0],b=T.r[1];return blk('本季 對 過去五季',pair('場均入球',P(a[2]),P(b[2]),4,'')+[3,4,5,6].map(i=>pair(T.h[i],P(a[i]),P(b[i]),100)).join('')+LG('本季','過去五季'))},
+'球隊風格'(s){return [...s.querySelectorAll('h3')].map(h=>{let e=h.nextElementSibling;while(e&&!e.matches('.tw'))e=e.nextElementSibling;if(!e)return'';const T=tb(e.querySelector('table'));
+ return blk(h.textContent.replace(/（.*/,'')+'：z 值（右 = 優於聯賽平均，紅線 = ±0.5 門檻）',T.r.map(r=>dvb(r[0],P(r[3]),3,0.5)).join(''))}).join('')},
+'效率指標'(s){const T=tb(s.querySelector('table'));return blk('實際 − xG（球/場，紅線 = ±0.30 門檻）',T.r.map(r=>dvb(r[0]+' '+r[2],P(r[4]),1,0.3)).join(''))+'<div class="lg">進攻：正數 = 入球多於應有。防守：正數 = 失球多於應有。</div>'},
+'休息日數'(s){const T=tb(s.querySelector('table'));return blk('距上一場聯賽（天）',`<div class="big2">${T.r.map(r=>`<div><b>${esc(r[2])}</b>${esc(r[0])}</div>`).join('')}</div>`)}
+};
+function panel(c){const a=document.getElementById('card');
+ const secOf=n=>[...a.querySelectorAll('.sec')].find(s=>s.querySelector('h2').textContent.startsWith(n));
+ const ms=secOf('模型對市場'),ls=secOf('紅綠燈');if(!ms||!ls)return;
+ const T={};for(const h of ms.querySelectorAll('h3')){let e=h.nextElementSibling;while(e&&!e.matches('.tw')&&e.tagName!=='H3')e=e.nextElementSibling;if(e&&e.matches('.tw'))T[h.textContent.trim()]=tb(e.querySelector('table'))}
+ const key={'1X2':'1X2主和客','OU2.5':'大小2.5','AH':'讓球主客'};
+ const nm={'1X2':'主客和','OU2.5':'大小 2.5','AH':'讓球'};
+ let rows='',lowAll=true,maxk=0;
+ for(const h of ls.querySelectorAll('h3')){const m=h.textContent.match(/^(1X2|OU2\.5|AH)：(紅燈|綠燈)（候選 (.+)）/);if(!m)continue;
+  const [_,mk,lt,cand]=m;const tt=T[key[mk]];if(!tt)continue;
+  const lab=mk==='1X2'?{主勝:'主',和局:'和',客勝:'客'}[cand]:mk==='OU2.5'?cand.replace('2.5',''):cand.split(' ')[0];
+  const r=tt.r.find(x=>x[0]===lab);if(!r)continue;
+  const od=P(r[col(tt,'原始賠率')]),pk=P(r[col(tt,'市場Shin')]);let pm=P(r[col(tt,'模型')]);if(c&&c.dc){if(mk==='1X2'&&c.m)pm=c.m[{主:0,和:1,客:2}[lab]];else if(mk==='OU2.5'&&c.ou)pm=lab==='大'?c.ou[0]:100-c.ou[0];else if(mk==='AH'&&c.ah&&c.ah[2]!=null)pm=lab==='主'?c.ah[2]:100-c.ah[2]}
+  if(mk==='1X2')maxk=Math.max(...tt.r.map(x=>P(x[col(tt,'市場Shin')])));
+  const ev=(pk/100*od-1)*100,be=100/od;
+  const lvl=pk>=60?['h','高']:pk>=45?['m','中']:['l','低'];if(pk>=45)lowAll=false;
+  const ws=[];let e=h.nextElementSibling;while(e&&e.tagName!=='H3'){const w=e.textContent.match(/^警告[:：]\s*(.+)/);if(w)ws.push(w[1].replace(/^(1X2|OU2\.5|AH) /,''));e=e.nextElementSibling}
+  const sg=(c&&c.sig&&c.sig[mk])||{};const s1=lt==='綠燈'?'<br><span style="font-size:12.5px;color:var(--mut)">S1 模擬記錄：照記（綠燈）</span>':'';
+  const nt=sg.notes&&sg.notes.length?`<br><span style="font-size:12.5px;color:#8a5a00">參考：${sg.notes.map(esc).join('、')}</span>`:'';
+  const vd=sg.ok?`<span class="vd g">★ 精選 ${esc(sg.cand)}（市場 ${sg.pk.toFixed(0)}%）</span>${nt}<br><span style="font-size:12.5px;color:var(--mut)">${esc(sg.why)}</span>${s1}`:`<span class="vd r">✕ 不入選</span>${sg.cand?`<br><span style="font-size:12.5px">市場看好：${esc(sg.cand)} ${sg.pk!=null?sg.pk.toFixed(0)+'%':''}</span>`:''}<br><span style="font-size:12.5px;color:var(--mut)">${esc(sg.why||'有警告')}</span>${s1}`;
+  rows+=`<tr><td data-l="盤口">${nm[mk]}</td><td data-l="模型候選">${esc(cand)}${sg.mx?`<br><span style="font-size:12.5px;color:var(--mut)">平均 ${od.toFixed(2)}／最高 ${sg.mx.toFixed(2)}</span>`:''}</td><td data-l="命中把握（市場）"><span class="cf ${lvl[0]}">${lvl[1]}</span> ${pk.toFixed(0)}%<br><span style="font-size:12.5px;color:var(--mut)">10 次約中 ${Math.round(pk/10)} 次；保本要 ${be.toFixed(0)}%${mk==='OU2.5'?`<br>即 ${cand.startsWith('大')?'小':'大'}2.5 約 ${(100-pk).toFixed(0)}%`:mk==='AH'?`<br>即另一方約 ${(100-pk).toFixed(0)}%`:''}</span></td><td data-l="模型">${pm.toFixed(0)}%</td><td data-l="價值">${ev>0?'+':''}${ev.toFixed(1)}%</td><td data-l="不可信的原因">${ws.length?ws.map(esc).join('<br>'):'沒有警告'}</td><td data-l="低風險精選">${vd}</td></tr>`}
+ if(!rows)return;
+ const alarm=c&&c.und?`<div class="alarm">⚠ <b>主客和：無法判斷</b>（${esc(c.und)}）。這場接近擲銅板，系統不作主客和方向判斷。</div>`:'';
+ const box=document.createElement('section');box.className='dp';
+ const pick=c&&c.sig?Object.entries(c.sig).find(([k,v])=>v.ok):null;const NM={'1X2':'主客和','OU2.5':'大小 2.5','AH':'讓球'};
+ const head=pick?`<div class="pick y">★ 低風險精選（當日第 ${pick[1].rank} 位）：<b>${NM[pick[0]]} ${esc(pick[1].cand)}</b>（市場 ${pick[1].pk.toFixed(0)}%，10 次約中 ${Math.round(pick[1].pk/10)} 次；保本 ${pick[1].be.toFixed(0)}%）${pick[1].res?`<br>結果：<b>${esc(pick[1].res)}</b>`:''}</div>`:'<div class="pick n">本場沒有低風險精選項目</div>';
+ box.innerHTML=`<h2>決策面板</h2>${head}<p class="note" style="font-size:13px">「低風險精選」規則：每個盤口取<b>市場機率最高的一方</b>，市場機率 ≥ 60% 即入選；每場最多一項，不設每日上限。Round F（4 年歷史約 2,300 注）：命中率約 69%，保本需要約 71%，回報約 −2.7%；舊賽季 2012–2019（12,757 注）：命中 68%，平均賠率回報 −2.5%，<b>最高賠率回報 +1.2%</b>，賠率 1.40 以下較佳、1.50–1.60 最差。模型方向和各種警告經測試<b>都不能</b>再降低風險，所以只列作參考，不影響入選。不是投注建議。</p><p class="note">模型機率（主客和、大小、讓球、比分表）已用 Dixon–Coles 修正（ρ = −0.07，提高 0-0、1-1 等低比分和局的機率；舊數據驗證通過）。分析卡原文內的數字未修正。</p><p class="note">命中把握 = 市場（去水後）估計的機率，是目前最準的估計：高 ≥60%、中 45–60%、低 &lt;45%。價值 = 按市場機率和平均賠率計的期望回報，負數代表長期會虧。</p>${c&&c.cn?`<div class="vbox"><b>角球預測（參考；舊賽季驗證通過）</b><br>預期角球：主 <b>${c.cn.mu[0].toFixed(1)}</b>，客 <b>${c.cn.mu[1].toFixed(1)}</b>，合計 ${(c.cn.mu[0]+c.cn.mu[1]).toFixed(1)}${c.cn.act?`　→ 實際 <b>${c.cn.act[0]}–${c.cn.act[1]}</b>（合計 ${c.cn.act[0]+c.cn.act[1]}）`:''}${cnFloor(c.cn)}<br>哪隊角球較多：主 <b>${c.cn.w[0].toFixed(0)}%</b>　相同 ${c.cn.w[1].toFixed(0)}%　客 <b>${c.cn.w[2].toFixed(0)}%</b><br><span style="font-size:12.5px;color:var(--mut)">2012–2019 季 7 個聯賽 17,796 場驗證：比「聯賽平均」準（兩項均顯著）；「哪隊角球較多」信心 ≥70% 時命中約 72%（約三分之一比賽）。總角球預測只比聯賽平均略準；與 Pinnacle 角球盤比較（2026 年 7–12 月）<b>未能</b>證明比莊家準，兩者差距大時通常是莊家掌握模型沒有的資料（如陣容）。</span></div>`:''}${alarm}<div class="scroll"><table><thead><tr><th>盤口</th><th>模型候選</th><th>命中把握（市場）</th><th>模型</th><th>價值</th><th>不可信的原因</th><th>低風險精選</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ const first=a.querySelector('.sec');first.before(box)}
+
+function extra(c){const a=document.getElementById('card');const m=a.textContent.match(/模型預期入球（主／客）：([\d.]+)／([\d.]+)/);
+ const sec=document.createElement('section');sec.className='dp ref';let o='<h2>參考資料（Round D、E 研究結果，不影響 S1 選注）</h2>';
+ if(m){const lh=+m[1],la=+m[2];const HL={"B1":0.1812,"D1":0.2072,"D2":0.1850,"E0":0.1586,"E1":0.2017,"F1":0.1661,"F2":0.1715,"I1":0.1468,"I2":0.1748,"N1":0.2199,"P1":0.1695,"SC0":0.2123,"SP1":0.2432,"SP2":0.2666};
+  const pm=l=>{const r=[];let f=1;for(let k=0;k<=10;k++){if(k)f*=k;r.push(Math.exp(-l)*l**k/f)}return r};
+  const mat=(a,b,R)=>{const g=pm(a).map(x=>pm(b).map(y=>x*y));if(R){g[0][0]*=1-a*b*R;g[0][1]*=1+a*R;g[1][0]*=1+b*R;g[1][1]*=1-R}const t=g.flat().reduce((x,y)=>x+y,0);return g.map(r=>r.map(v=>v/t))};
+  const hL=HL[c.lg]??0,S=-0.17,mm=(Math.log(lh)+Math.log(la))/2,gg=Math.log(lh)-Math.log(la),g2=hL+(1-S)*(gg-hL),lh2=Math.exp(mm+g2/2),la2=Math.exp(mm-g2/2);
+  const A=mat(lh,la,0),B=mat(lh,la,-0.07),Cm=mat(lh2,la2,-0.08);
+  const hda=g=>{let p=[0,0,0];g.forEach((r,i)=>r.forEach((v,j)=>{p[i>j?0:i===j?1:2]+=v}));return p};const pa=hda(A),pb=hda(B),pc=hda(Cm);
+  const ov=g=>{let p=0;g.forEach((r,i)=>r.forEach((v,j)=>{if(i+j>2)p+=v}));return p};
+  const f=v=>(v*100).toFixed(1)+'%',df=(x,y)=>{const v=(y-x)*100;return `<b style="color:${v>0.05?'#0a7d4f':v<-0.05?'#b3261e':'inherit'}">${v>0?'+':''}${v.toFixed(1)}</b>`};
+  const rows=[['主勝',pa[0],pb[0],pc[0]],['和局',pa[1],pb[1],pc[1]],['客勝',pa[2],pb[2],pc[2]],['大 2.5',ov(A),ov(B),ov(Cm)],['比分 0-0',A[0][0],B[0][0],Cm[0][0]],['比分 1-1',A[1][1],B[1][1],Cm[1][1]],['比分 1-0',A[1][0],B[1][0],Cm[1][0]],['比分 0-1',A[0][1],B[0][1],Cm[0][1]]];
+  o+=`<h3>1. 修正後的機率（研究中）</h3><p class="note"><b>和局修正（Dixon–Coles）</b>：已用約 2 萬場歷史比賽證實有效，原模型低估和局約 1–4 個百分點。<b>放大強弱差距 + 和局修正</b>：Round E 發現模型低估了強弱差距（強隊實際表現比預期好、弱隊比預期差），把差距放大 17% 再加和局修正，在歷史數據上較準，但仍要用 2026-12-13 之後約 9,500 場新比賽正式檢驗（預計 2028 年下半年才夠數）。兩者都<b>不影響</b> S1 的燈號和選注。預期入球：原始 ${lh.toFixed(2)}／${la.toFixed(2)}，放大差距後 ${lh2.toFixed(2)}／${la2.toFixed(2)}。</p><div class="scroll"><table><thead><tr><th>項目</th><th>原始模型（S1 用）</th><th>和局修正</th><th>放大差距 + 和局修正</th><th>差別（最右 − 原始，百分點）</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="項目">${r[0]}</td><td data-l="原始（S1 用）">${f(r[1])}</td><td data-l="和局修正">${f(r[2])}</td><td data-l="放大差距 + 和局修正">${f(r[3])}</td><td data-l="差別">${df(r[1],r[3])}</td></tr>`).join('')}</tbody></table></div>`}
+ if(c.d4){const nm=[['落後追分力','半場落後時，最終拿到的積分比預期多或少'],['領先守成力','半場領先時，能否守住積分'],['下半場超額','不論半場比分，下半場整體比預期多拿或少拿的積分']];
+  const tag=(v,n)=>n<10?'<span class="cf l">樣本少</span>':v>=0.10?'<span class="cf h">偏強</span>':v<=-0.10?'<span class="cf l">偏弱</span>':'<span class="cf m">一般</span>';
+  const cell=(x)=>`${x[0]>0?'+':''}${x[0].toFixed(2)} ${tag(x[0],x[1])}<br><span style="font-size:12.5px;color:var(--mut)">${x[1]} 場</span>`;
+  o+=`<h3>2. 反追能力（本季及前兩季）</h3><p class="note">數字 = 平均每場「實際積分 − 按半場比分推算的預期積分」，已向 0 收縮（場數少時數字會偏向 0）。正數 = 比預期好。研究結果：這些特質會延續到下一季，但<b>莊家賠率已經計入</b>，加入後無法改善預測，所以只作描述，不作選注依據。另外要注意：強隊（對較弱對手時）這些數字通常偏高、弱隊偏低。Round E 研究顯示，這部分是因為模型<b>低估</b>了強弱差距，不一定是球隊的心理質素。</p><div class="scroll"><table><thead><tr><th>指標</th><th>${esc(c.h)}（主）</th><th>${esc(c.a)}（客）</th></tr></thead><tbody>${nm.map(([k,t])=>`<tr><td data-l="指標">${k}<br><span style="font-size:12.5px;color:var(--mut)">${t}</span></td><td data-l="${esc(c.h)}（主）">${cell(c.d4.h[k])}</td><td data-l="${esc(c.a)}（客）">${cell(c.d4.a[k])}</td></tr>`).join('')}</tbody></table></div><p class="note">偏強 ≥ +0.10；偏弱 ≤ −0.10；少於 10 場標「樣本少」。</p>`}
+ sec.innerHTML=o; const dp=a.querySelector('section.dp');(dp||a.querySelector('.sec')).after(sec)}
+function decorate(){const a=document.getElementById('card');const kids=[...a.children];let cur=null;
+ for(const k of kids){if(k.tagName==='H2'){cur=document.createElement('section');cur.className='sec';cur.innerHTML='<div class="txt"></div>';k.before(cur);cur.firstChild.append(k);continue}
+  if(k.tagName==='DETAILS'){cur=null;continue}if(cur)cur.firstChild.append(k)}
+ for(const s of a.querySelectorAll('.sec')){const n=s.querySelector('h2').textContent.replace(/（.*/,'').trim();const f=Object.keys(VZ).find(k=>n.startsWith(k));let h='';
+  try{h=f?VZ[f](s):''}catch(e){h=''}if(h){const v=document.createElement('aside');v.className='viz';v.innerHTML=h;s.append(v)}}}
+function route(){
+ const h=location.hash;let m;
+ if((m=h.match(/^#m(\d+)$/))&&C[+m[1]]){const c=C[+m[1]];
+  $('listv').hidden=true;$('cardv').hidden=false;
+  $('card').innerHTML=(c.html||'<p class="rvn">賽果分析檢視：用現行方法事後補做，只保留摘要（主客和、大小、讓球、角球及貼士），沒有完整分析卡文字。</p>').replace(/<table>/g,'<div class="tw"><table>').replace(/<\/table>/g,'</table></div>');decorate();panel(c);try{extra(c)}catch(e){}try{resBox(c)}catch(e){}
+  const dv=D[c.date]||[c];if(!vis.includes(c)||vis[0].date!==c.date)vis=dv;const seq=vis,i=seq.indexOf(c);
+  $('pos').textContent=`${dlabel(c.date)} · ${esc(c.lgn)} · ${i+1}/${seq.length}`;
+  $('prev').disabled=i<=0;$('next').disabled=i>=seq.length-1;
+  $('prev').onclick=()=>{if(i>0)location.hash='m'+seq[i-1].id};
+  $('next').onclick=()=>{if(i<seq.length-1)location.hash='m'+seq[i+1].id};
+  $('back').onclick=()=>{location.hash='d'+c.date};
+  scrollTo(0,0);return}
+ $('listv').hidden=false;$('cardv').hidden=true;
+ if((m=h.match(/^#d(\d{4}-\d{2}-\d{2})$/))){$('calv').hidden=true;$('dayv').hidden=false;curM=m[1].slice(0,7);list();scrollTo(0,0);return}
+ if((m=h.match(/^#c(\d{4}-\d{2})$/)))curM=m[1];
+ $('calv').hidden=false;$('dayv').hidden=true;cal();
+}
+$('tocal').onclick=()=>{location.hash='c'+curM};
+$('pm').onclick=()=>shiftM(-1);$('nm').onclick=()=>shiftM(1);
+$('lg').addEventListener('change',e=>{st.lg=e.target.value;list()});
+$('fg').addEventListener('click',()=>{st.g=!st.g;list()});$('fo').addEventListener('click',()=>{st.o=!st.o;list()});
+$('q').addEventListener('input',e=>{st.q=e.target.value;list()});
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if($('cardv').hidden)return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+
+window.openMy=function(){const p=$('myp');p.hidden=!p.hidden;if(p.hidden)return;
+ const h=location.hash;let d=today,m;if((m=h.match(/^#d(\d{4}-\d{2}-\d{2})$/)))d=m[1];else if((m=h.match(/^#m(\d+)$/))&&C[+m[1]])d=C[+m[1]].date;
+ const cs=(D[d]||[]).filter(c=>c.my);const RC2=r=>r?(['中','贏','贏半'].includes(r)?' win':r==='走'?' push':' lose'):'';
+ let o=`<p class="rcn">${dlabel(d)}｜規則：① ★精選（賠率 ≥1.40）；② 讓球：市場與模型同方向，而且主客和的市場和模型都看好同一方；③ 角球：Pinnacle 角球選項與模型 .5 線同方向時，改買模型的 .5 線；④ 二串一：當日市場機率最高的兩個精選。全部在開賽前記錄。</p>`;
+ if(!cs.length)o+='<p>這天沒有符合「我的規則」的選項。</p>';
+ else o+='<table class="rct"><tr><th>時間</th><th>比賽</th><th>選項</th></tr>'+cs.map(c=>`<tr><td>${esc(c.time)}</td><td><a href="#m${c.id}">${esc(c.h)} – ${esc(c.a)}</a></td><td>${c.my.map(x=>`<span class="tip${x.t==='精選'?' star':''}${RC2(x.res)}">${esc(x.t)}：${esc(x.lab)} ${x.od?'(@'+(+x.od).toFixed(2)+')':''} ${x.pk!=null?(+x.pk).toFixed(0)+'%':''}${x.nl!=null?' (不輸'+x.nl.toFixed(0)+'%)':''}</span>`).join('')}</td></tr>`).join('')+'</table>';
+ const pk=[];for(const c of cs)for(const x of c.my)if(x.t==='精選'&&x.od)pk.push([x.pk||0,c,x]);pk.sort((a,b)=>b[0]-a[0]);
+ if(pk.length>=2){const[a,b]=pk;const ra=a[2].res,rb=b[2].res,r=(ra==='失'||rb==='失')?'失':(ra==='中'&&rb==='中')?'中':'';
+  o+=`<p><b>二串一：</b><span class="tip star${RC2(r)}">${esc(a[1].h)}–${esc(a[1].a)} ${esc(a[2].lab)} × ${esc(b[1].h)}–${esc(b[1].a)} ${esc(b[2].lab)} (@${(a[2].od*b[2].od).toFixed(2)}) ${(a[0]*b[0]/100).toFixed(0)}%</span></p>`}
+ o+='<div id="mystat" class="rcn">戰績載入中…</div>';$('mybody').innerHTML=o;
+ fetch('record.json?'+Date.now()).then(r=>r.json()).then(R=>{const T=['我的·精選','我的·讓球','我的·角球','我的·二串一'];let t='<table class="rct"><caption>「我的規則」即時戰績（賽前記錄）</caption><tr><th>月份</th><th>類別</th><th>已記錄</th><th>已結算</th><th>命中</th><th>平均賠率</th><th>回報</th></tr>';
+  for(const mo of Object.keys(R.months).sort().reverse())for(const k of T){const x=R.months[mo][k];if(!x)continue;t+=`<tr><td>${mo}</td><td>${k.slice(3)}</td><td>${x.n}</td><td>${x.settled}</td><td>${x.hit==null?'–':x.hit.toFixed(1)+'%'}</td><td>${x.avg_od==null?'–':'@'+x.avg_od.toFixed(2)}</td><td class="${x.roi==null?'':x.roi>=0?'pos':'neg'}">${x.roi==null?'–':(x.roi>0?'+':'')+x.roi.toFixed(1)+'%'}</td></tr>`}
+  $('mystat').innerHTML=t+'</table>'}).catch(()=>{$('mystat').textContent='戰績暫時未能載入。'})};
+fetch('cards.json').then(r=>r.json()).then(d=>{
+ C=d;return fetch('review.json').then(r=>r.ok?r.json():[]).catch(()=>[]).then(rv=>{const have=new Set(C.map(c=>c.date));for(const r of rv){if(have.has(r.date))continue;r.id=C.length;r.rv=1;C.push(r)}
+ for(const c of C)(D[c.date]=D[c.date]||[]).push(c);DAYS=Object.keys(D).sort();
+ try{const s=JSON.parse(localStorage.getItem('pc_f2')||'null');if(s)Object.assign(st,s)}catch(e){}
+ curM=DAYS.some(x=>x.slice(0,7)===today.slice(0,7))?today.slice(0,7):DAYS[DAYS.length-1].slice(0,7);
+  route();})
+}).catch(()=>{$('cal').textContent='分析卡載入失敗，請重新整理頁面。'});
+}
+
+function openRec(){const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const p=$('rcp');p.hidden=!p.hidden;if(p.hidden)return;fetch('record.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ const T=['★精選','★次選','讓球','角球','意乙和局'];let h=`<p class="rcn">共 ${d.rows} 項；每項在開賽前寫入，附時間戳及 SHA-256 雜湊鏈（${d.chain_ok?'✅ 驗證正常':'⚠ 驗證異常'}）。只計即時記錄，不包括「賽果分析檢視」。回報按記錄時的賠率計，每注 1 單位。更新：${esc(d.updated_utc.replace('T',' ').slice(0,16))} UTC</p>`;
+ for(const m of Object.keys(d.months).sort().reverse()){const M=d.months[m];h+=`<table class="rct"><caption>${m}</caption><tr><th>類別</th><th>已記錄</th><th>已結算</th><th>命中（走盤不計）</th><th>平均賠率</th><th>回報</th></tr>`+
+  T.filter(t=>M[t]).map(t=>{const x=M[t];return `<tr><td>${t}</td><td>${x.n}</td><td>${x.settled}</td><td>${x.hit==null?'–':x.hit.toFixed(1)+'%'}</td><td>${x.avg_od==null?'–':'@'+x.avg_od.toFixed(2)}</td><td class="${x.roi==null?'':x.roi>=0?'pos':'neg'}">${x.roi==null?'–':(x.roi>0?'+':'')+x.roi.toFixed(1)+'%'}</td></tr>`}).join('')+'</table>'}
+ const R=d.recent.slice(0,40);h+=`<table class="rct"><caption>最近記錄</caption><tr><th>日期</th><th>比賽</th><th>類別</th><th>選項</th><th>賠率</th><th>賽果</th></tr>`+R.map(r=>`<tr><td>${esc(r.date.slice(5))} ${esc(r.time)}</td><td>${esc(r.home)} – ${esc(r.away)}</td><td>${esc(r.type)}</td><td>${esc(r.pick)}</td><td>${r.odds?'@'+(+r.odds).toFixed(2):''}</td><td class="${['中','贏','贏半'].includes(r.res)?'pos':r.res==='走'?'':r.res?'neg':''}">${esc(r.res||'未有')}</td></tr>`).join('')+'</table>';
+ $('rcbody').innerHTML=h}).catch(()=>{$('rcbody').textContent='戰績暫時未能載入。'})}
+</script>
+<button type="button" class="rcb" onclick="openRec()">📊 戰績</button><div class="rcp" id="rcp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">戰績（賽前記錄，只可追加）</div><div id="rcbody">載入中…</div></div><button type="button" class="myb" onclick="openMy()">🎯 我的規則</button><div class="rcp myp" id="myp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">我的規則（另外顯示，不影響原有貼士）</div><div id="mybody"></div></div></body></html>
