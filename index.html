@@ -28,14 +28,14 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 .rvb{background:#eef3f8;border-color:#c9d6e3;color:#2b3f55;font-weight:600}.rvn{color:var(--mut)}
 .rcb{position:fixed;left:18px;bottom:70px;z-index:50;background:#00a862;color:#fff;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.rcp{position:fixed;left:18px;bottom:170px;z-index:51;width:min(820px,calc(100vw - 36px));max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:12px 14px;font-size:13px}.rcp[hidden]{display:none}.rcn{color:var(--mut);margin:0 0 8px}.rct{width:100%;border-collapse:collapse;margin:6px 0 12px}.rct caption{text-align:left;font-weight:700;padding:4px 0}.rct th,.rct td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.rct th{color:var(--mut);font-weight:600}.rct .pos{color:var(--g);font-weight:600}.rct .neg{color:var(--red);font-weight:600}
 .myb{position:fixed;left:18px;bottom:118px;z-index:50;background:#1f5fae;color:#fff;border:0;border-radius:22px;padding:9px 16px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}.myp{bottom:170px}.myp .tip{margin:2px 4px 2px 0}
-.mynav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 6px}.mynav button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}.mynav button:disabled{opacity:.4;cursor:default}.myh{font-weight:700;margin:10px 0 4px}.myl{min-height:38px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.mynav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 6px}.mynav button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}.mynav button:disabled{opacity:.4;cursor:default}.mypk{border:1px solid #cbd5e1;border-radius:8px;padding:8px;margin:8px 0;max-height:50vh;overflow:auto;background:#f8fafc}.mypc{padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:14px}.mypo{margin:4px 6px 0 0;border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;font-size:13px}.mypo:disabled{opacity:.4}.myh{font-weight:700;margin:10px 0 4px}.myl{min-height:38px;border:1px dashed #cbd5e1;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:4px}
 .myi{display:flex;align-items:flex-start;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px}.myi.drag{opacity:.6;border-color:#2563eb;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .myi.win{border-left:4px solid #16a34a}.myi.lose{border-left:4px solid #dc2626}.myi.push{border-left:4px solid #94a3b8}
 .myd{cursor:grab;touch-action:none;user-select:none;padding:2px 6px;font-size:18px;color:#64748b}.myg{min-width:22px;text-align:center;border-radius:6px;font-weight:700;font-size:13px;padding:2px 4px;color:#fff;background:#94a3b8}
 .myg.gA{background:#15803d}.myg.gB{background:#2563eb}.myg.gC{background:#a16207}.myt{flex:1;white-space:pre-wrap;font-size:14px;outline:none;min-height:1.4em}.myt:focus{background:#f8fafc}
 .myc{margin-top:6px;width:18px;height:18px;flex:none}.myx{border:0;background:#f1f5f9;border-radius:6px;cursor:pointer;padding:2px 8px}.mybt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.mybt button,#myCopy{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 #myGen,#myRes{background:#15803d;color:#fff;border-color:#15803d}#myTxt{width:100%;box-sizing:border-box;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
-</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-28 07:45（德國時間）</div>
+</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-28 18:40（德國時間）</div>
 <style>
 .top{background:var(--g);color:#fff;padding:22px 0 18px}
 .top h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px}
@@ -434,6 +434,10 @@ function myHK(c){if(c.hk)return c.hk;if(!c.time)return'';const[y,mo,da]=c.date.s
  const t=new Date(Date.UTC(y,mo-1,da,hh,mi)+(ds?6:7)*3600e3),p=n=>String(n).padStart(2,'0');return c.hk=`${p(t.getUTCMonth()+1)}/${p(t.getUTCDate())} ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`}
 function myOff(d){const[y,mo,da]=d.split('-').map(Number),lastSun=m=>{const t=new Date(Date.UTC(y,m+1,0));return t.getUTCDate()-t.getUTCDay()};
  return((mo>3&&mo<10)||(mo===3&&da>=lastSun(2))||(mo===10&&da<lastSun(9)))?6:7}
+function myOpts(c){const o=[],seen=new Set(),add=(t,lab,od,pk,res)=>{if(!od||!lab)return;const k=t+'|'+String(lab).replace(/\s/g,'');if(seen.has(k))return;seen.add(k);o.push({t,lab,od:+od,pk,res})};
+ for(const[mk,v]of Object.entries(c.sig||{}))add(mk==='AH'?'讓球':'精選',v.cand,v.od,v.pk,v.res);
+ for(const x of c.xp||[])add(x.t==='讓球參考'?'讓球':x.t==='角球'?'角球':'精選',x.lab,x.od,x.pk,x.res);
+ for(const x of c.my||[])add(x.t,x.lab,x.od,x.pk,x.res);return o}
 function myGrade(od,pk){od=+od||0;pk=+pk||0;if(pk>=62&&od>=1.4&&od<1.6)return'A';if((pk>=55&&pk<62)||(od>=1.6&&od<2))return'B';return'C'}
 function myRender(d,R){
  const cs=(D[d]||[]).filter(c=>c.my),key=(c,x)=>[c.lg,c.h,c.a,x.t,x.lab].join('|'),f2=x=>(+x).toFixed(2);
@@ -472,7 +476,7 @@ function myRender(d,R){
  else o+=`<div class="myh">分享清單 <span class="rcn">（☰ 拖動排序或拖到下面；文字可直接改）</span></div><div class="myl" id="myA"></div>
   <div class="myh">不分享</div><div class="myl" id="myB"></div><div id="myH" hidden></div>
   <div class="mybt"><button type="button" id="mySave">儲存</button><button type="button" id="myPair">勾選兩條 → 二串一</button><button type="button" id="mySort">按時間排序</button><button type="button" id="myAdd">＋ 新增一條</button><button type="button" id="myReset">還原</button><button type="button" id="myGen">生成分享訊息</button><button type="button" id="myRes">生成賽果訊息</button><span id="myMsg" class="rcn"></span></div>
-  <div id="myOut" hidden><textarea id="myTxt" rows="12"></textarea><button type="button" id="myCopy">複製</button></div>`;
+  <div id="myPk" class="mypk" hidden></div><div id="myOut" hidden><textarea id="myTxt" rows="12"></textarea><button type="button" id="myCopy">複製</button></div>`;
  o+='<div id="mystat" class="rcn"></div>';$('mybody').innerHTML=o;$('myp').scrollTop=0;
  if(pd)$('myPrev').onclick=()=>myRender(pd,R);if(nd)$('myNext').onclick=()=>myRender(nd,R);
  const row=it=>{const e=document.createElement('div');e.className='myi'+RC(it.res);e.dataset.id=it.id;
@@ -501,9 +505,14 @@ function myRender(d,R){
    const g=ck.map(e=>e.querySelector('.myg').textContent.replace('–','C')).sort()[1];
    const it={id:'U'+Date.now(),g,t:`【二串一】\n${parts[0][0]}\n${parts[1][0]}\n⚽總賠率 @${f2(od[0]*od[1])}`};
    ck.forEach(e=>$('myH').appendChild(e));ck.forEach(e=>e.querySelector('.myc').checked=false);$('myA').insertBefore(row(it),$('myA').firstChild);note('已組成二串一（記得按儲存）')};
-  $('myAdd').onclick=()=>{$('myA').appendChild(row({id:'U'+Date.now(),g:'',t:'（輸入內容）'}))};
+  $('myAdd').onclick=()=>{const pk=$('myPk');if(!pk.hidden){pk.hidden=true;return}
+   const cs2=(D[d]||[]).slice().sort((p,q)=>(p.time||'').localeCompare(q.time||''));
+   pk.innerHTML='<div class="myh">揀選要加入的選項（按一下加入分享清單）</div>'+cs2.map((c,ci)=>{const o=myOpts(c);if(!o.length)return'';
+    return `<div class="mypc"><div><b>${esc(MYZH.l[c.lg]||c.lg)} ${esc(c.time||'')}</b> ${esc(c.h)} – ${esc(c.a)}</div>${o.map((x,xi)=>`<button type="button" class="mypo" data-c="${ci}" data-x="${xi}">${x.t==='精選'?'':esc(x.t)+' '}${esc(x.lab)} @${(+x.od).toFixed(2)}</button>`).join('')}</div>`}).join('')||'<p>這天沒有分析。</p>';
+   pk.hidden=false;pk.onclick=e=>{const b=e.target.closest('.mypo');if(!b)return;const c=cs2[+b.dataset.c],x=myOpts(c)[+b.dataset.x];
+    $('myA').appendChild(row({id:'U'+Date.now(),g:myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`}));b.disabled=true;note('已加入（記得按儲存）')}};
   const MK={'中':'⭕','贏':'⭕','贏半':'⭕(贏半)','走':'💤走盤','輸半':'❌(輸半)','輸':'❌','失':'❌'};
-  const legRes=(c,pick)=>{const p=pick.replace(/\s*@.*$/,'').trim();const x=(c&&c.my||[]).find(x=>((x.t==='精選'?'':x.t+' ')+x.lab)===p);return x&&x.res||''};
+  const legRes=(c,pick)=>{const p=pick.replace(/\s*@.*$/,'').trim();const x=(c?myOpts(c):[]).find(x=>((x.t==='精選'?'':x.t+' ')+x.lab)===p);return x&&x.res||''};
   const msg=withRes=>{const L=dump($('myA')).map(x=>x.t).filter(Boolean);const dt=new Date(d+'T12:00:00');
    const off=myOff(d),z=n=>MYZH.t[n]||n;
    const conv=t=>{const rs=[];const out=t.split('\n').map(l=>{const q=l.replace(/^[\u4e00-\u9fff]{1,4}(?=👉)/u,'').replace(/^(👉🏻|👉|⚽|🔅|\s)+/u,'').replace(/\s*(⭕|❌|💤).*$/u,'');
