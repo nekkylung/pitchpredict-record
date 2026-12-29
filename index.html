@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PitchPredict 分析日曆</title>
+<title>xGPredict90 分析日曆</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2276%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M85%2014A66%2066%200%200%201%2085%20146%22%20fill%3D%22none%22%20stroke%3D%22%2316A34A%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M75%20146A66%2066%200%200%201%2075%2014%22%20fill%3D%22none%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2258%22%20fill%3D%22%230B1220%22%3ExG%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="足球賽前分析卡合集：本週末 14 個歐洲聯賽每場比賽的完整分析卡，包括重點摘要、紅綠燈警告、攻防實力、近況、入球分佈、模型對市場、主客場、聯賽與球隊風格、效率指標和數據來源。先在列表按日期和聯賽找比賽，點擊打開整張卡。">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#0b0b10;--mut:#5b5f66;--g:#00a862;--mist:#eafaf2;--line:#e3e6ea;--red:#c0362c}
 :root,:root[data-theme=dark]{color-scheme:light}
@@ -35,16 +36,19 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 .myg.gA{background:#15803d}.myg.gB{background:#2563eb}.myg.gC{background:#a16207}.myt{flex:1;white-space:pre-wrap;font-size:14px;outline:none;min-height:1.4em}.myt:focus{background:#f8fafc}
 .myc{margin-top:6px;width:18px;height:18px;flex:none}.myx{border:0;background:#f1f5f9;border-radius:6px;cursor:pointer;padding:2px 8px}.mybt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.mybt button,#myCopy{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 #myGen,#myRes{background:#15803d;color:#fff;border-color:#15803d}#myTxt{width:100%;box-sizing:border-box;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
-</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-28 18:40（德國時間）</div>
+@media (min-width:900px){.rcp.myp{left:auto;right:0;top:0;bottom:0;width:var(--myw,520px);max-height:none;height:100vh;border-radius:0;border-width:0 0 0 1px;box-sizing:border-box;padding-left:18px}.mygrip{position:absolute;left:0;top:0;bottom:0;width:10px;cursor:ew-resize;background:linear-gradient(90deg,#e2e8f0 0 3px,transparent 3px)}.mygrip:hover{background:linear-gradient(90deg,#1f5fae 0 3px,transparent 3px)}}@media (max-width:899px){.mygrip{display:none}}
+.myupd{font-size:13px;margin:2px 0 6px;padding:6px 10px;border-radius:8px}.myupd.ok{background:#e8f5ee;color:#14532d}.myupd.bad{background:#fdecea;color:#8a1c1c}.myi{flex-wrap:nowrap}.mys{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.mys .myx{min-height:0;height:26px;width:28px;padding:0;line-height:26px;font-size:14px}.mys .myc{margin-top:0}.mys .myd{padding:0 6px;line-height:1.2}.myt{min-width:0}.mybg{align-items:center}.myb,.rcb,.lgb{width:88px;padding:9px 2px!important;font-size:13px!important;text-align:center;white-space:nowrap}.mydot{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;padding:0;min-height:0;align-self:flex-start;width:20px!important;height:20px!important;margin:1px 0 0;border:2px solid #94a3b8;border-radius:50%;background:#fff;cursor:pointer}.mydot:checked{border-color:#15803d;background:radial-gradient(circle,#15803d 0 5px,#fff 6px)}.mydot:disabled{opacity:.35;cursor:not-allowed}.mycap{font-size:12px;color:#475569;margin:4px 0 0}.mynum{width:64px}@media (min-width:900px){body:has(#myp:not([hidden])) .w{margin-left:max(0px,calc((100vw - var(--myw,520px) - 1240px)/2));margin-right:auto}}.mysr{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid #f1f5f9}.mysr.off .mysx{color:#64748b}.mytg{flex:none;width:28px;height:26px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:24px}.mysx{white-space:pre-wrap;font-size:13px;line-height:1.45}.mybl{font-size:12px;color:#64748b;min-width:30px}.myw{display:block;font-size:12px;color:#a15c07;margin:1px 0 3px;white-space:normal;user-select:none}.mysend{border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafc}.mysg{border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin:8px 0;background:#fff}.mysgt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mysi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:13px}.mysl{flex:1;min-width:220px}.myst{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;border:1px solid #e2e8f0;border-radius:6px;padding:6px}#mySendBtn{background:#1f5fae;color:#fff;border-color:#1f5fae}
+</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-29 06:35（德國時間）</div>
 <style>
 .top{background:var(--g);color:#fff;padding:22px 0 18px}
 .top h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px}
 .top p{margin:0;opacity:.95}
+.brand{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}.brand>svg{width:1.5em;height:1.5em;flex:none}.wm{display:inline-flex;align-items:flex-end;font-weight:700;letter-spacing:-.03em;line-height:1;padding-top:.8em}.wm .xg{color:#0B1220}.wm .ti{position:relative;display:inline-block}.wm .ti svg{position:absolute;left:50%;bottom:100%;width:2.26em;height:1.13em;margin-left:-1.39em;margin-bottom:-.48em;overflow:visible}.wm .b90{margin-left:.22em;background:#0B1220;color:#fff;border-radius:.2em;padding:.04em .2em .08em;font-size:.87em}.brand .sub{font-weight:500;line-height:1;opacity:.95}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ctl button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .ctl input{flex:1 1 160px}
 </style>
-<header class="top"><div class="w"><h1>PitchPredict 分析日曆</h1><p>每天開賽前生成的分析卡按日期存放。點日子看當天全部比賽；已完場的比賽會顯示賽果，以及當日候選有沒有中。賽果先取自 football-data；未有的話，用每日檢討已在網上核實（至少 2 個來源）的比分，並標明「網上核實」。</p></div></header>
+<header class="top"><div class="w"><h1 class="brand"><svg viewBox="0 0 160 160" role="img" aria-label="xGPredict90"><path d="M85 12.2A68 68 0 0 1 85 147.8" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M75 147.8A68 68 0 0 1 75 12.2" fill="none" stroke="#0B1220" stroke-width="13" stroke-linecap="round"/><text x="80" y="90" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="52" fill="#fff">xG</text><text x="80" y="120" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="22" fill="#0B1220">90'</text></svg><span class="wm"><span class="xg">xG</span>Pred<span class="ti">ı<svg viewBox="0 0 104 52" aria-hidden="true"><path d="M40 4L20 22M40 4L60 22M20 22L8 40M20 22L32 40M60 22L64 42M60 22L86 40" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="4" r="4.5" fill="#0B1220"/><circle cx="20" cy="22" r="4" fill="#0B1220"/><circle cx="60" cy="22" r="4" fill="#0B1220"/><circle cx="8" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="32" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="86" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="64" cy="44" r="7" fill="#fff"/></svg></span>ct<span class="b90">90</span></span><span class="sub">分析日曆</span></h1><p>每天開賽前生成的分析卡按日期存放。點日子看當天全部比賽；已完場的比賽會顯示賽果，以及當日候選有沒有中。賽果先取自 football-data；未有的話，用每日檢討已在網上核實（至少 2 個來源）的比分，並標明「網上核實」。</p></div></header>
 <style>
 .calh{display:flex;align-items:center;gap:8px;padding:14px 0 8px}
 .calh h2{flex:1;margin:0;font-size:24px;text-align:center}
@@ -426,6 +430,12 @@ addEventListener('keydown',e=>{if($('cardv').hidden)return;if(e.key==='ArrowLeft
 // 分享訊息用的中文名稱（香港譯名；找不到就用英文）。要改名就改這裡。
 const MYZH={"l": {"E0": "英超", "E1": "英冠", "SC0": "蘇超", "B1": "比甲", "D1": "德甲", "D2": "德乙", "F1": "法甲", "F2": "法乙", "I1": "意甲", "I2": "意乙", "N1": "荷甲", "P1": "葡超", "SP1": "西甲", "SP2": "西乙"}, "t": {"Arsenal": "阿仙奴", "Aston Villa": "阿士東維拉", "Bournemouth": "般尼茅斯", "Brentford": "賓福特", "Brighton": "白禮頓", "Chelsea": "車路士", "Coventry": "高雲地利", "Crystal Palace": "水晶宮", "Everton": "愛華頓", "Fulham": "富咸", "Hull": "侯城", "Ipswich": "葉士域治", "Leeds": "列斯聯", "Liverpool": "利物浦", "Man City": "曼城", "Man United": "曼聯", "Newcastle": "紐卡素", "Nott'm Forest": "諾定咸森林", "Sunderland": "新特蘭", "Tottenham": "熱刺", "Birmingham": "伯明翰", "Blackburn": "布力般流浪", "Bolton": "保頓", "Bristol City": "布里斯托城", "Burnley": "般尼", "Cardiff": "卡迪夫", "Charlton": "查爾頓", "Derby": "打比郡", "Lincoln": "林肯城", "Middlesbrough": "米杜士堡", "Millwall": "米禾爾", "Norwich": "諾域治", "Portsmouth": "樸茨茅夫", "Preston": "普雷斯頓", "QPR": "昆士柏流浪", "Sheffield United": "錫菲聯", "Southampton": "修咸頓", "Stoke": "史篤城", "Swansea": "史雲斯", "Watford": "屈福特", "West Brom": "西布朗", "West Ham": "韋斯咸", "Wolves": "狼隊", "Wrexham": "域斯咸", "Aberdeen": "鴨巴甸", "Celtic": "些路迪", "Dundee": "登地", "Dundee United": "登地聯", "Falkirk": "福爾柯克", "Hearts": "赫斯", "Hibernian": "喜伯年", "Kilmarnock": "基爾馬諾克", "Motherwell": "馬瑟韋爾", "Rangers": "格拉斯哥流浪", "St Johnstone": "聖莊士東", "St Mirren": "聖美倫", "Anderlecht": "安德列治", "Antwerp": "安特衛普", "Beveren": "比華倫", "Cercle Brugge": "色格拉布魯日", "Charleroi": "沙勒羅瓦", "Club Brugge": "布魯日", "Genk": "亨克", "Gent": "根特", "Kortrijk": "科特賴克", "Lommel SK": "盧默爾", "Mechelen": "麥加倫", "Oud-Heverlee Leuven": "魯汶", "RAAL La Louviere": "拉盧維耶爾", "St Truiden": "聖圖爾登", "St. Gilloise": "聖吉羅斯", "Standard": "標準列治", "Waregem": "華積琴", "Westerlo": "韋斯達路", "Augsburg": "奧格斯堡", "Bayern Munich": "拜仁慕尼黑", "Dortmund": "多蒙特", "Ein Frankfurt": "法蘭克福", "Elversberg": "艾華斯堡", "FC Koln": "科隆", "Freiburg": "弗賴堡", "Hamburg": "漢堡", "Hoffenheim": "賀芬咸", "Leverkusen": "利華古遜", "M'gladbach": "慕遜加柏", "Mainz": "緬恩斯", "Paderborn": "柏達邦", "RB Leipzig": "RB萊比錫", "Schalke 04": "史浩克04", "Stuttgart": "史特加", "Union Berlin": "柏林聯合", "Werder Bremen": "雲達不萊梅", "Bielefeld": "比勒費爾德", "Bochum": "波鴻", "Braunschweig": "布倫瑞克", "Cottbus": "科特布斯", "Darmstadt": "達姆施塔特", "Dresden": "德累斯頓", "Greuther Furth": "菲爾特", "Hannover": "漢諾威", "Heidenheim": "海登咸", "Hertha": "哈化柏林", "Holstein Kiel": "基爾", "Kaiserslautern": "凱撒斯勞滕", "Karlsruhe": "卡爾斯魯厄", "Magdeburg": "馬格德堡", "Nurnberg": "紐倫堡", "Osnabruck": "奧斯納布呂克", "St Pauli": "聖保利", "Wolfsburg": "禾夫斯堡", "Angers": "昂熱", "Auxerre": "歐塞爾", "Brest": "布雷斯特", "Le Havre": "勒阿弗爾", "Le Mans": "勒芒", "Lens": "朗斯", "Lille": "里爾", "Lorient": "洛里昂", "Lyon": "里昂", "Marseille": "馬賽", "Monaco": "摩納哥", "Nice": "尼斯", "Paris FC": "巴黎FC", "Paris SG": "巴黎聖日耳門", "Rennes": "雷恩", "Strasbourg": "史特拉斯堡", "Toulouse": "圖盧茲", "Troyes": "特魯瓦", "Annecy": "安納西", "Boulogne": "布洛涅", "Clermont": "克萊蒙", "Dijon": "第戎", "Dunkerque": "敦刻爾克", "Grenoble": "格勒諾布爾", "Guingamp": "甘岡", "Laval": "拉華爾", "Metz": "梅斯", "Montpellier": "蒙彼利埃", "Nancy": "南錫", "Nantes": "南特", "Pau FC": "波城", "Red Star": "紅星", "Reims": "蘭斯", "Rodez": "羅德茲", "Sochaux": "索察克斯", "St Etienne": "聖伊天", "Atalanta": "阿特蘭大", "Bologna": "博洛尼亞", "Cagliari": "卡利亞里", "Como": "科莫", "Fiorentina": "費倫天拿", "Frosinone": "費辛隆尼", "Genoa": "熱拿亞", "Inter": "國際米蘭", "Juventus": "祖雲達斯", "Lazio": "拉素", "Lecce": "萊切", "Milan": "AC米蘭", "Monza": "蒙沙", "Napoli": "拿玻里", "Parma": "帕爾馬", "Roma": "羅馬", "Sassuolo": "薩斯索羅", "Torino": "拖連奴", "Udinese": "烏甸尼斯", "Venezia": "威尼斯", "Arezzo": "阿雷佐", "Ascoli": "阿斯可利", "Avellino": "阿維利諾", "Benevento": "賓尼雲圖", "Carrarese": "卡拉雷塞", "Catanzaro": "卡坦薩羅", "Cesena": "切塞納", "Cremonese": "克雷莫納", "Empoli": "安玻里", "Juve Stabia": "祖華史塔比亞", "Mantova": "曼托瓦", "Modena": "摩迪納", "Padova": "帕多瓦", "Palermo": "巴勒莫", "Pisa": "比薩", "Sampdoria": "森多利亞", "Sudtirol": "南提洛爾", "Verona": "維羅納", "Vicenza": "維琴察", "Virtus Entella": "恩泰拉", "AZ Alkmaar": "阿爾克馬爾", "Ajax": "阿積士", "Cambuur": "甘布爾", "Den Haag": "海牙", "Excelsior": "精英隊", "Feyenoord": "飛燕諾", "For Sittard": "錫塔德", "Go Ahead Eagles": "前進之鷹", "Groningen": "格羅寧根", "Heerenveen": "海倫芬", "Nijmegen": "奈梅亨", "PSV Eindhoven": "PSV燕豪芬", "Sparta Rotterdam": "史巴達鹿特丹", "Telstar": "特爾斯達", "Twente": "川迪", "Utrecht": "烏德勒支", "Willem II": "威廉二世", "Zwolle": "茲沃勒", "Academico Viseu": "維塞烏學術", "Alverca": "阿爾維卡", "Arouca": "阿羅卡", "Benfica": "賓菲加", "Casa Pia": "卡薩皮亞", "Estoril": "艾斯托利爾", "Estrela": "艾斯特雷拉", "Famalicao": "法馬利卡奧", "Gil Vicente": "基維森特", "Guimaraes": "甘馬雷斯", "Maritimo": "馬里迪莫", "Moreirense": "摩雷倫斯", "Nacional": "國民隊", "Porto": "波圖", "Rio Ave": "里奧阿維", "Santa Clara": "聖克拉拉", "Sp Braga": "布拉加", "Sp Lisbon": "士砵亭", "Alaves": "艾拉維斯", "Ath Bilbao": "畢爾包", "Ath Madrid": "馬德里體育會", "Barcelona": "巴塞隆拿", "Betis": "貝迪斯", "Celta": "切爾達", "Elche": "埃爾切", "Espanol": "愛斯賓奴", "Getafe": "加泰", "La Coruna": "拉科魯尼亞", "Levante": "利雲特", "Malaga": "馬拉加", "Osasuna": "奧薩辛拿", "Real Madrid": "皇家馬德里", "Santander": "桑坦德競技", "Sevilla": "西維爾", "Sociedad": "皇家蘇斯達", "Valencia": "華倫西亞", "Vallecano": "華歷簡奴", "Villarreal": "維拉利爾", "Albacete": "阿爾瓦塞特", "Almeria": "艾美利亞", "Andorra": "安道爾", "Burgos": "布爾戈斯", "Cadiz": "加的斯", "Castellon": "卡斯特利翁", "Celta B": "切爾達B隊", "Ceuta": "休達", "Cordoba": "哥多華", "Eibar": "伊巴", "Eldense": "埃爾登斯", "Girona": "赫羅納", "Granada": "格拉納達", "Las Palmas": "拉斯彭馬斯", "Leganes": "雷加利斯", "Mallorca": "馬略卡", "Oviedo": "奧維耶多", "Sabadell": "薩巴德爾", "Sociedad B": "皇家蘇斯達B隊", "Sp Gijon": "希洪競技", "Tenerife": "特內里費", "Valladolid": "華拉度列"}};
 window.openMy=function(){const p=$('myp');p.hidden=!p.hidden;if(p.hidden)return;
+ // 闊螢幕：面板貼右邊，左邊可拖動調整闊度（記住在這部裝置）
+ try{const w=+localStorage.getItem('pp_myw');if(w)document.documentElement.style.setProperty('--myw',w+'px')}catch(e){}
+ if(!p.dataset.grip){p.dataset.grip='1';const g=document.createElement('div');g.className='mygrip';g.title='拖動調整闊度';p.appendChild(g);
+  g.onpointerdown=e=>{e.preventDefault();const mv=ev=>{const w=Math.max(360,Math.min(innerWidth-320,innerWidth-ev.clientX));document.documentElement.style.setProperty('--myw',w+'px')};
+   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);try{localStorage.setItem('pp_myw',parseInt(getComputedStyle(p).getPropertyValue('--myw')))}catch(e){}};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)}}
  const h=location.hash;let d=today,m;if((m=h.match(/^#d(\d{4}-\d{2}-\d{2})$/)))d=m[1];else if((m=h.match(/^#m(\d+)$/))&&C[+m[1]])d=C[+m[1]].date;
  $('mybody').innerHTML='載入中…';
  fetch('my_record.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null).then(R=>myRender(d,R))};
@@ -443,86 +453,207 @@ function myRender(d,R){
  const cs=(D[d]||[]).filter(c=>c.my),key=(c,x)=>[c.lg,c.h,c.a,x.t,x.lab].join('|'),f2=x=>(+x).toFixed(2);
  const RC=r=>r?(['中','贏','贏半'].includes(r)?' win':r==='走'?' push':' lose'):'';
  const leg={};for(const c of cs)for(const x of c.my)leg[key(c,x)]=[c,x];
- const legTxt=(c,x)=>`${MYZH.l[c.lg]||c.lg||''}👉🏻${c.time||''} ${c.h} – ${c.a} ${x.t==='精選'?'':x.t+' '}${x.lab} @${f2(x.od)}`;
+ const OD=x=>+(x.hk||x.od)||0;  // 有馬會賠率就用馬會賠率
+ const NOHK=L=>{for(const[c,x]of L){if(!x.hk)return x.hkwhy||(c.hkjc?'馬會無此盤':'未有馬會賠率資料')}return ''};
+ const NW=L=>{const o={};for(const[c,x]of L)if(!x.hk)o[`${c.h} – ${c.a}`]=x.hkwhy||(c.hkjc?'馬會無此盤':'未有馬會賠率資料');return o};  // 每場各自的馬會提示（顯示在該場下面）
+ const legTxt=(c,x)=>`${MYZH.l[c.lg]||c.lg||''}👉🏻${c.time||''} ${c.h} – ${c.a} ${x.t==='精選'?'':x.t+' '}${x.lab} @${f2(OD(x))}`;
  // 已記錄（新規則）優先；沒有記錄的日子即時按同一規則預覽
  let logged=(R&&R.recent||[]).filter(r=>r.date===d&&!r.kind.endsWith('(舊)'));const used=new Set();let items=[];
- for(const r of logged){const ls=r.legs.split(' ## ').map(s=>s.slice(0,s.lastIndexOf('@')));ls.forEach(k=>used.add(k));
+ // 已記錄的腿：當前分析卡的選項如有改動（例如盤線變了），仍按記錄重建（聯賽、時間、隊名、選項、記錄賠率）
+ const fromKey=s=>{const i=s.lastIndexOf('@'),k=s.slice(0,i),od=+s.slice(i+1),[lg,h,a,t,lab]=k.split('|');const L=leg[k];if(L)return L;
+  const c=(D[d]||[]).find(c=>c.h===h&&c.a===a)||{lg,h,a,time:'',date:d};return [c,{t,lab,od}]};
+ for(const r of logged){const raw=r.legs.split(' ## ');const ls=raw.map(s=>s.slice(0,s.lastIndexOf('@')));ls.forEach(k=>used.add(k));
   const i2=ls.some(k=>k.startsWith('I2|'));
-  if(r.kind==='二串一'){const L=ls.map(k=>leg[k]);items.push({id:r.kind+r.legs,i2,g:r.grade,res:r.res,t:L.every(Boolean)?`【二串一】\n${L.slice().sort((p,q)=>(p[0].time||'').localeCompare(q[0].time||'')).map(([c,x])=>legTxt(c,x)).join('\n')}\n⚽總賠率 @${f2(r.odds)}`:`【二串一】\n👉🏻${r.pick}\n⚽總賠率 @${f2(r.odds)}`})}
-  else{const L=leg[ls[0]];items.push({id:r.kind+r.legs,i2,g:r.grade,res:r.res,t:`【單場】\n`+(L?legTxt(...L):`👉🏻${r.pick} @${f2(r.odds)}`)})}}
+  if(r.kind==='二串一'){const L=raw.map(fromKey);items.push({id:r.kind+r.legs,i2,nohk:NOHK(L),nw:NW(L),g:r.grade,res:r.res,t:L.every(Boolean)?`【二串一】\n${L.slice().sort((p,q)=>(p[0].time||'').localeCompare(q[0].time||'')).map(([c,x])=>legTxt(c,x)).join('\n')}\n⚽總賠率 @${f2(L.reduce((p,[c,x])=>p*OD(x),1))}`:`【二串一】\n👉🏻${r.pick}\n⚽總賠率 @${f2(r.odds)}`})}
+  else{const L=fromKey(raw[0]);items.push({id:r.kind+r.legs,i2,nohk:NOHK([L]),nw:NW([L]),g:r.grade,res:r.res,t:`【單場】\n`+legTxt(...L)})}}
  const ord=it=>((it.t.match(/\d\d:\d\d/g)||['99:99']).sort()[0])+(it.t.includes('【二串一】')?'0':'1');
  const rest=[];let pv=false;const pool=[];
  for(const c of cs)for(const x of c.my){const k=key(c,x);if(used.has(k)||!x.od||x.od<1.4)continue;
-  if(!logged.length&&x.od>=1.6){pv=true;items.push({id:'S'+k,i2:c.lg==='I2',g:x.g||myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`})}
+  if(!logged.length&&x.od>=1.6){pv=true;items.push({id:'S'+k,i2:c.lg==='I2',nohk:NOHK([[c,x]]),nw:NW([[c,x]]),g:x.g||myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`})}
   else if(c.lg==='I2')rest.push([+x.pk||0,c,x]);else pool.push([+x.pk||0,c,x])}  // 二串一不夾意乙（用戶 2026-12-27）
  pool.sort((a,b)=>b[0]-a[0]);
  if(!logged.length){for(let i=0;i+1<pool.length;i+=2){pv=true;const[a,b]=[pool[i],pool[i+1]],g=[a[2].g||myGrade(a[2].od,a[2].pk),b[2].g||myGrade(b[2].od,b[2].pk)].sort()[1],
    ra=a[2].res,rb=b[2].res,res=(['輸','失'].includes(ra)||['輸','失'].includes(rb))?'失':(ra&&rb?'中':'');
-   items.push({id:'P'+key(a[1],a[2])+key(b[1],b[2]),i2:a[1].lg==='I2'||b[1].lg==='I2',g,res,t:`【二串一】\n${[a,b].sort((p,q)=>(p[1].time||'').localeCompare(q[1].time||'')).map(z=>legTxt(z[1],z[2])).join('\n')}\n⚽總賠率 @${f2(a[2].od*b[2].od)}`})}
+   items.push({id:'P'+key(a[1],a[2])+key(b[1],b[2]),i2:a[1].lg==='I2'||b[1].lg==='I2',nohk:NOHK([[a[1],a[2]],[b[1],b[2]]]),nw:NW([[a[1],a[2]],[b[1],b[2]]]),g,res,t:`【二串一】\n${[a,b].sort((p,q)=>(p[1].time||'').localeCompare(q[1].time||'')).map(z=>legTxt(z[1],z[2])).join('\n')}\n⚽總賠率 @${f2(OD(a[2])*OD(b[2]))}`})}
   if(pool.length%2)rest.push(pool[pool.length-1])}else rest.push(...pool);
  items.sort((a,b)=>ord(a).localeCompare(ord(b)));
- const restItems=rest.map(([pk,c,x])=>({id:'R'+key(c,x),g:x.g||myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`}));
+ const restItems=rest.map(([pk,c,x])=>({id:'R'+key(c,x),nw:NW([[c,x]]),g:x.g||myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`}));
  // 意乙：馬會不一定開盤，預設放入「不分享」（用戶 2026-12-27）；記錄照舊
- restItems.unshift(...items.filter(x=>x.i2));items=items.filter(x=>!x.i2);
+ restItems.unshift(...items.filter(x=>x.i2||x.nohk));items=items.filter(x=>!x.i2&&!x.nohk);  // 意乙或馬會沒有此盤：預設不分享
  // 讀取手改版本（只存在這部裝置的瀏覽器）
  const SK='pp_my3_'+d;let sv=null;try{sv=JSON.parse(localStorage.getItem(SK)||'null')}catch(e){}
  const all={};for(const it of items.concat(restItems))all[it.id]=it;
  let A=items,B=restItems,H=[];
- if(sv){const pick=a=>a.map(s=>all[s.id]?Object.assign({},all[s.id],{t:s.t}):(s.id.startsWith('U')?{id:s.id,g:s.g||'',t:s.t}:null)).filter(Boolean);
-  A=pick(sv.a);B=pick(sv.b);H=pick(sv.h||[]);const seen=new Set(A.concat(B,H).map(x=>x.id));for(const it of items.concat(restItems))if(!seen.has(it.id))B.push(it)}
+ if(sv){const pick=a=>a.map(s=>all[s.id]?Object.assign({},all[s.id],{t:s.t}):(s.id.startsWith('U')?{id:s.id,g:s.g||'',t:s.t,nw:s.nw||{}}:null)).filter(Boolean);
+  A=pick(sv.a);B=pick(sv.b);H=pick(sv.h||[]);const seen=new Set(A.concat(B,H).map(x=>x.id));for(const it of items)if(!seen.has(it.id))A.push(it);for(const it of restItems)if(!seen.has(it.id))B.push(it)}
  const di=DAYS.indexOf(d),pd=di>0?DAYS[di-1]:DAYS.filter(x=>x<d).pop(),nd=di>=0?DAYS[di+1]:DAYS.find(x=>x>d);
- let o=`<div class="mynav"><button type="button" id="myPrev"${pd?'':' disabled'}>‹ 前一日</button><b>${dlabel(d)}</b><button type="button" id="myNext"${nd?'':' disabled'}>後一日 ›</button></div><p class="rcn">規則：賠率 1.40–1.59 按命中率高低兩兩組成二串一；1.60 或以上做單場（精選、讓球、角球都計）；1.40 以下不用。等級：A＝命中率 ≥62% 及賠率 1.40–1.59，B＝命中率 55–61% 或賠率 1.60–1.99，C＝其他（二串一按較差一條）。時間為德國時間（生成分享訊息時自動轉為香港時間）。${logged.length?'已在開賽前記錄。':pv?'<b>（預覽：這天未有記錄）</b>':''}</p>`;
+ // 更新狀態：最後更新（my_record.json 的時間）及下一次自動更新（世界時間 06:45、17:40）
+ let upd='';if(R&&R.updated_utc){const last=new Date(R.updated_utc),now=new Date(),hk=t=>new Date(t.getTime()+8*3600e3),p2=n=>String(n).padStart(2,'0'),
+  f=t=>{const h=hk(t);return `${h.getUTCMonth()+1}/${h.getUTCDate()} ${p2(h.getUTCHours())}:${p2(h.getUTCMinutes())}`};
+  const slots=[];for(let k=-1;k<=1;k++)for(const[hh,mm]of[[6,45],[17,40]]){const t=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()+k,hh,mm));slots.push(t)}
+  slots.sort((x,y)=>x-y);const next=slots.find(t=>t>now),prev=[...slots].reverse().find(t=>t<=now);
+  const late=prev&&last<new Date(prev.getTime()-40*60e3)&&now-prev>40*60e3;const age=(now-last)/3600e3;
+  upd=`<p class="myupd ${late||age>14?'bad':'ok'}">${late||age>14?'⚠':'✅'} 最後更新：香港 ${f(last)}｜下一次：香港 ${f(next)}${late?'｜上一次自動更新未完成，請檢查電腦是否開著':age>14?'｜超過 14 小時未更新，請檢查電腦':'｜可以揀選'}</p>`}
+ let o=`<div class="mynav"><button type="button" id="myPrev"${pd?'':' disabled'}>‹ 前一日</button><b>${dlabel(d)}</b><button type="button" id="myNext"${nd?'':' disabled'}>後一日 ›</button></div>${upd}<p class="rcn">規則：賠率 1.40–1.59 按命中率高低兩兩組成二串一；1.60 或以上做單場（精選、讓球、角球都計）；1.40 以下不用。等級：A＝命中率 ≥62% 及賠率 1.40–1.59，B＝命中率 55–61% 或賠率 1.60–1.99，C＝其他（二串一按較差一條）。時間為德國時間（生成分享訊息時自動轉為香港時間）。${logged.length?'已在開賽前記錄。':pv?'<b>（預覽：這天未有記錄）</b>':''}</p>`;
  if(!items.length&&!restItems.length)o+='<p>這天沒有符合「我的規則」的選項。</p>';
- else o+=`<div class="myh">分享清單 <span class="rcn">（☰ 拖動排序或拖到下面；文字可直接改）</span></div><div class="myl" id="myA"></div>
+ else o+=`<div class="myh">分享清單 <span class="rcn">（自動按時間排序、自動儲存；☰ 可拖到下面；文字可直接改）</span></div><div class="myl" id="myA"></div>
   <div class="myh">不分享</div><div class="myl" id="myB"></div><div id="myH" hidden></div>
-  <div class="mybt"><button type="button" id="mySave">儲存</button><button type="button" id="myPair">勾選兩條 → 二串一</button><button type="button" id="mySort">按時間排序</button><button type="button" id="myAdd">＋ 新增一條</button><button type="button" id="myReset">還原</button><button type="button" id="myGen">生成分享訊息</button><button type="button" id="myRes">生成賽果訊息</button><span id="myMsg" class="rcn"></span></div>
-  <div id="myPk" class="mypk" hidden></div><div id="myOut" hidden><textarea id="myTxt" rows="12"></textarea><button type="button" id="myCopy">複製</button></div>`;
+  <div class="mybt mybg"><span class="mybl">組合</span><button type="button" id="myPair">勾選兩條 → 二串一</button><button type="button" id="myUnpair">勾選二串一 → 拆開</button><button type="button" id="myAdd">＋ 新增</button></div>
+  <div class="mybt mybg"><span class="mybl">輸出</span><button type="button" id="mySendBtn">發送到群組</button><button type="button" id="myRes">生成賽果訊息</button></div>
+  <div class="mybt mybg"><span class="mybl">設定</span><button type="button" id="myTplBtn">訊息範本</button><button type="button" id="myReset">還原今日清單</button><span id="myMsg" class="rcn"></span></div>
+  <div id="myTpl" class="mysend" hidden></div>
+  <div id="myPk" class="mypk" hidden></div><div id="mySend" class="mysend" hidden></div><div id="myOut" hidden><textarea id="myTxt" rows="12"></textarea><button type="button" id="myCopy">複製</button> <button type="button" id="myResSend">發送到各群組</button><div id="myResBox"></div></div>`;
  o+='<div id="mystat" class="rcn"></div>';$('mybody').innerHTML=o;$('myp').scrollTop=0;
  if(pd)$('myPrev').onclick=()=>myRender(pd,R);if(nd)$('myNext').onclick=()=>myRender(nd,R);
  const row=it=>{const e=document.createElement('div');e.className='myi'+RC(it.res);e.dataset.id=it.id;
-  e.innerHTML=`<input type="checkbox" class="myc" title="勾選後可組成二串一"><span class="myd" title="拖動">☰</span><span class="myg g${it.g}">${it.g||'–'}</span><div class="myt" contenteditable="true"></div><button type="button" class="myx" title="移到另一欄">⇅</button>`;
-  e.querySelector('.myt').innerText=it.t;return e};
+  e.innerHTML=`<div class="mys"><span class="myd" title="拖動">☰</span><input type="checkbox" class="myc" title="勾選後可組成或拆開二串一"><button type="button" class="myx" title="移到另一欄">⇅</button></div><span class="myg g${it.g}">${it.g||'–'}</span><div class="myt" contenteditable="true"></div>`;
+  const nw=it.nw||{};e.dataset.nw=JSON.stringify(nw);const tt=e.querySelector('.myt'),ls=String(it.t||'').split('\n');
+  ls.forEach((l,i)=>{const k=Object.keys(nw).find(k=>l.includes(k));if(k){tt.appendChild(document.createTextNode(l));const w=document.createElement('span');w.className='myw';w.contentEditable='false';w.textContent='⚠ '+nw[k]+'（顯示市場價）';tt.appendChild(w)}
+   else tt.appendChild(document.createTextNode(l+(i<ls.length-1?'\n':'')))});return e};
+ const tx=e=>e.querySelector('.myt').innerText.split('\n').filter(l=>!l.startsWith('⚠ ')).join('\n').trim();  // 文字（不包括馬會提示）
  const fill=(el,a)=>{if(!el)return;el.innerHTML='';a.forEach(it=>el.appendChild(row(it)))};fill($('myA'),A);fill($('myB'),B);fill($('myH'),H);
- const dump=el=>[...el.children].map(e=>({id:e.dataset.id,g:e.querySelector('.myg').textContent.replace('–',''),t:e.querySelector('.myt').innerText.trim()}));
+ const dump=el=>[...el.children].map(e=>({id:e.dataset.id,g:e.querySelector('.myg').textContent.replace('–',''),t:tx(e),nw:JSON.parse(e.dataset.nw||'{}')}));
  const note=t=>{$('myMsg').textContent=t;setTimeout(()=>{if($('myMsg'))$('myMsg').textContent=''},2500)};
+ const save=()=>{if(!$('myA'))return;try{localStorage.setItem(SK,JSON.stringify({a:dump($('myA')),b:dump($('myB')),h:dump($('myH'))}))}catch(e){}};
+ const sortL=el=>{if(el)[...el.children].map(e=>[ord({t:tx(e)}),e]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([,e])=>el.appendChild(e))};
+ const tidy=()=>{sortL($('myA'));sortL($('myB'));save()};  // 自動按時間排序＋自動儲存
+ sortL($('myA'));sortL($('myB'));
  if($('myA')){
-  $('mybody').onclick=(e=>{const b=e.target.closest('.myx');if(!b)return;const it=b.parentElement;(it.parentElement.id==='myA'?$('myB'):$('myA')).appendChild(it)});
+  let st=0;$('mybody').oninput=(e=>{if(e.target.closest('.myt')){clearTimeout(st);st=setTimeout(save,600)}});
+  $('mybody').onclick=(e=>{const b=e.target.closest('.myx');if(!b)return;const it=b.closest('.myi');(it.parentElement.id==='myA'?$('myB'):$('myA')).appendChild(it);tidy()});
   // 拖動（滑鼠及手機觸控）：按住 ☰ 移動
-  $('mybody').onpointerdown=(e=>{const hd=e.target.closest('.myd');if(!hd)return;e.preventDefault();const drag=hd.parentElement;drag.classList.add('drag');
+  $('mybody').onpointerdown=(e=>{const hd=e.target.closest('.myd');if(!hd)return;e.preventDefault();const drag=hd.closest('.myi');drag.classList.add('drag');
    const mv=ev=>{ev.preventDefault();const el=document.elementFromPoint(ev.clientX,ev.clientY);if(!el)return;const tgt=el.closest('.myi'),lst=el.closest('.myl');
     if(tgt&&tgt!==drag){const r=tgt.getBoundingClientRect();tgt.parentElement.insertBefore(drag,ev.clientY<r.top+r.height/2?tgt:tgt.nextSibling)}
     else if(lst&&!tgt&&drag.parentElement!==lst)lst.appendChild(drag)};
-   const up=()=>{drag.classList.remove('drag');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up)};
+   const up=()=>{drag.classList.remove('drag');save();document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up)};
    document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
-  $('mySave').onclick=()=>{try{localStorage.setItem(SK,JSON.stringify({a:dump($('myA')),b:dump($('myB')),h:dump($('myH'))}));note('已儲存（只存在這部裝置）')}catch(e){note('這個瀏覽器不能儲存')}};
-  $('myReset').onclick=()=>{try{localStorage.removeItem(SK)}catch(e){}myRender(d,R)};
+  $('myReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.ok){b.dataset.ok='1';b.textContent='再按一次確定還原';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='還原今日清單'}},3000);return}try{localStorage.removeItem(SK)}catch(e){}myRender(d,R)};
   $('myPair').onclick=()=>{const ck=[...$('mybody').querySelectorAll('.myc:checked')].map(c=>c.closest('.myi'));
    if(ck.length!==2){note('請勾選剛好兩條單場');return}
-   const parts=ck.map(e=>e.querySelector('.myt').innerText.trim().split('\n').filter(l=>l.trim()&&!l.includes('【')).map(l=>/👉/u.test(l)?l.trim():'👉🏻'+l.trim()));
+   const parts=ck.map(e=>tx(e).split('\n').filter(l=>l.trim()&&!l.includes('【')).map(l=>/👉/u.test(l)?l.trim():'👉🏻'+l.trim()));
    if(parts.some(p=>p.length!==1)){note('只可以用兩條單場組成');return}
    const tm=p=>(p[0].match(/\d\d:\d\d/)||['99:99'])[0];parts.sort((p,q)=>tm(p).localeCompare(tm(q)));
    const od=parts.map(p=>+((p[0].match(/@\s*([\d.]+)/)||[])[1]||0));if(od.some(x=>!x)){note('找不到賠率（要有 @1.50 這樣的寫法）');return}
    const g=ck.map(e=>e.querySelector('.myg').textContent.replace('–','C')).sort()[1];
-   const it={id:'U'+Date.now(),g,t:`【二串一】\n${parts[0][0]}\n${parts[1][0]}\n⚽總賠率 @${f2(od[0]*od[1])}`};
-   ck.forEach(e=>$('myH').appendChild(e));ck.forEach(e=>e.querySelector('.myc').checked=false);$('myA').insertBefore(row(it),$('myA').firstChild);note('已組成二串一（記得按儲存）')};
+   const it={id:'U'+Date.now(),g,nw:Object.assign({},...ck.map(e=>JSON.parse(e.dataset.nw||'{}'))),t:`【二串一】\n${parts[0][0]}\n${parts[1][0]}\n⚽總賠率 @${f2(od[0]*od[1])}`};
+   ck.forEach(e=>$('myH').appendChild(e));ck.forEach(e=>e.querySelector('.myc').checked=false);$('myA').insertBefore(row(it),$('myA').firstChild);tidy();note('已組成二串一')};
+  // 拆開二串一：變回兩條單場（放在原位），之後可以再任意組合；原本的二串一收起（記錄不變）
+  $('myUnpair').onclick=()=>{const ck=[...$('mybody').querySelectorAll('.myc:checked')].map(c=>c.closest('.myi')).filter(e=>tx(e).includes('【二串一】'));
+   if(!ck.length){note('請先勾選要拆開的二串一');return}
+   for(const e of ck){const nw=JSON.parse(e.dataset.nw||'{}'),g=e.querySelector('.myg').textContent.replace('–','');
+    tx(e).split('\n').filter(l=>/👉/u.test(l)&&!l.trim().startsWith('⚽')).forEach((l,i)=>{const w={};for(const k in nw)if(l.includes(k))w[k]=nw[k];
+     e.parentElement.insertBefore(row({id:'U'+Date.now()+'_'+i+Math.random().toString(36).slice(2,6),g,nw:w,t:`【單場】\n${l.trim()}`}),e)});
+    e.querySelector('.myc').checked=false;$('myH').appendChild(e)}
+   tidy();note('已拆開（可再勾選兩條組成二串一）')};
   $('myAdd').onclick=()=>{const pk=$('myPk');if(!pk.hidden){pk.hidden=true;return}
    const cs2=(D[d]||[]).slice().sort((p,q)=>(p.time||'').localeCompare(q.time||''));
    pk.innerHTML='<div class="myh">揀選要加入的選項（按一下加入分享清單）</div>'+cs2.map((c,ci)=>{const o=myOpts(c);if(!o.length)return'';
     return `<div class="mypc"><div><b>${esc(MYZH.l[c.lg]||c.lg)} ${esc(c.time||'')}</b> ${esc(c.h)} – ${esc(c.a)}</div>${o.map((x,xi)=>`<button type="button" class="mypo" data-c="${ci}" data-x="${xi}">${x.t==='精選'?'':esc(x.t)+' '}${esc(x.lab)} @${(+x.od).toFixed(2)}</button>`).join('')}</div>`}).join('')||'<p>這天沒有分析。</p>';
    pk.hidden=false;pk.onclick=e=>{const b=e.target.closest('.mypo');if(!b)return;const c=cs2[+b.dataset.c],x=myOpts(c)[+b.dataset.x];
-    $('myA').appendChild(row({id:'U'+Date.now(),g:myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`}));b.disabled=true;note('已加入（記得按儲存）')}};
+    $('myA').appendChild(row({id:'U'+Date.now(),g:myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`}));b.disabled=true;tidy();note('已加入')}};
   const MK={'中':'⭕','贏':'⭕','贏半':'⭕(贏半)','走':'💤走盤','輸半':'❌(輸半)','輸':'❌','失':'❌'};
   const legRes=(c,pick)=>{const p=pick.replace(/\s*@.*$/,'').trim();const x=(c?myOpts(c):[]).find(x=>((x.t==='精選'?'':x.t+' ')+x.lab)===p);return x&&x.res||''};
+  // 訊息範本（存在這部裝置）：{日期}＝香港日期，{清單}＝分享清單
+  const TK='pp_tpl',TD={sel:'xGPredict90 🔅{日期}🔅（香港時間）精選\n\n{清單}\n\n⭕必須定額、定注，定贏、定蝕，才有機會贏\n❌不能忽大忽小一鋪過，冇根冇據冇策略你是在買運氣\n👉🏻只供參考，請量力而為。',
+   free:'xGPredict90 🔅{日期}🔅（香港時間）精選\n\n{清單}\n\n⭕必須定額、定注，定贏、定蝕，才有機會贏\n❌不能忽大忽小一鋪過，冇根冇據冇策略你是在買運氣\n👉🏻只供參考，請量力而為。\n\n🔅完整分享清單🔅\n👉🏻請向群組admin申請加入付費會員。',
+   res:'xGPredict90 🔅{日期}🔅（香港時間）賽果\n\n{清單}\n\n👉🏻只供參考，請量力而為。'};
+  const tpl=()=>{let t={};try{t=JSON.parse(localStorage.getItem(TK)||'{}')||{}}catch(e){}return Object.assign({},TD,t)};
+  const fillT=(t,head,body)=>t.split('{日期}').join(head).split('{清單}').join(body);
+  let lastHead='',lastBlocks=[],lastRes=[],lastMask=[];
+  // 每個群組一個範本（跟「發送到群組」的名字和數量），另加一個賽果範本
+  const gTpl=g=>g.tpl!=null?g.tpl:tpl()[g.lim==='all'?'sel':'free'];
+  function drawTpl(){const bx=$('myTpl');if(!bx||bx.hidden)return;const G=ldG(),T=tpl();bx.replaceChildren();
+   const h=document.createElement('div');h.className='myh';h.textContent='訊息範本（每個群組一個；改完自動儲存；{日期} 和 {清單} 會自動換成當日內容）';bx.appendChild(h);
+   G.forEach((g,gi)=>{const lb=document.createElement('div');lb.className='rcn';lb.textContent=`${g.name}（貼士數：${limLab(g.lim)}）`;
+    const ta=document.createElement('textarea');ta.className='myst';ta.rows=7;ta.value=gTpl(g);ta.oninput=()=>{const G2=ldG();if(G2[gi]){G2[gi].tpl=ta.value;svk(GK,G2)}};bx.append(lb,ta)});
+   const lb=document.createElement('div');lb.className='rcn';lb.textContent='賽果訊息（全部群組共用）';
+   const ta=document.createElement('textarea');ta.className='myst';ta.rows=7;ta.value=T.res;ta.oninput=()=>{const c=tpl();c.res=ta.value;try{localStorage.setItem(TK,JSON.stringify(c))}catch(e){}};bx.append(lb,ta);
+   const rs=document.createElement('button');rs.type='button';rs.textContent='還原預設範本';rs.onclick=()=>{if(!rs.dataset.ok){rs.dataset.ok='1';rs.textContent='再按一次確定';return}
+    try{localStorage.removeItem(TK)}catch(e){}const G2=ldG().map(g=>{const x=Object.assign({},g);delete x.tpl;return x});svk(GK,G2);drawTpl();note('已還原預設範本')};
+   const bt=document.createElement('div');bt.className='mybt';bt.appendChild(rs);bx.appendChild(bt)}
+  $('myTplBtn').onclick=()=>{const bx=$('myTpl');bx.hidden=!bx.hidden;drawTpl()};
   const msg=withRes=>{const L=dump($('myA')).map(x=>x.t).filter(Boolean);const dt=new Date(d+'T12:00:00');
-   const off=myOff(d),z=n=>MYZH.t[n]||n;
-   const conv=t=>{const rs=[];const out=t.split('\n').map(l=>{const q=l.replace(/^[\u4e00-\u9fff]{1,4}(?=👉)/u,'').replace(/^(👉🏻|👉|⚽|🔅|\s)+/u,'').replace(/\s*(⭕|❌|💤).*$/u,'');
-     if(q.startsWith('總賠率')){let mk='';if(withRes&&rs.length>1){if(rs.some(r=>['輸','失','輸半'].includes(r)))mk='❌';else if(rs.every(r=>r)&&rs.some(r=>['中','贏','贏半'].includes(r)))mk='⭕';else if(rs.every(r=>r==='走'))mk='💤走盤'}return'⚽'+q+mk}
+   const off=myOff(d),z=(n,c,side)=>(c&&c.hkjc&&c.hkjc[side])||MYZH.t[n]||n;
+   const conv=(t,wr=withRes,mask=false)=>{const rs=[];const out=t.split('\n').map(l=>{const q=l.replace(/^[\u4e00-\u9fff]{1,4}(?=👉)/u,'').replace(/^(👉🏻|👉|⚽|🔅|\s)+/u,'').replace(/\s*(⭕|❌|💤).*$/u,'');
+     if(q.startsWith('總賠率')){if(mask)return null;let mk='';if(wr&&rs.length>1){if(rs.some(r=>['輸','失','輸半'].includes(r)))mk='❌';else if(rs.every(r=>r)&&rs.some(r=>['中','贏','贏半'].includes(r)))mk='⭕';else if(rs.every(r=>r==='走'))mk='💤走盤'}return'⚽'+q+mk}
      const m=q.match(/^(\d{1,2}):(\d{2}) (.+?) – (.+?) ([\u4e00-\u9fff].*)$/u);if(!m)return l;const c=(D[d]||[]).find(c=>c.h===m[3]&&c.a===m[4]);
      const r=legRes(c,m[5]);rs.push(r);
-     return `${c&&MYZH.l[c.lg]||''}👉🏻${String((+m[1]+off)%24).padStart(2,'0')}:${m[2]} ${z(m[3])} – ${z(m[4])} ${m[5]}${withRes?(MK[r]||'⏳'):''}`});return out.join('\n')};
-   $('myTxt').value=`PitchPredict 🔅${dt.getMonth()+1}月${dt.getDate()}日 (${'日一二三四五六'[dt.getDay()]})🔅（香港時間）${withRes?'賽果':'精選'}\n\n`+L.map(conv).join('\n\n')+'\n\n只供參考，請量力而為。';$('myOut').hidden=false};
-  $('myGen').onclick=()=>msg(false);$('myRes').onclick=()=>msg(true);
-  $('mySort').onclick=()=>{const el=$('myA');[...el.children].map(e=>[ord({t:e.querySelector('.myt').innerText}),e]).sort((a,b)=>a[0].localeCompare(b[0])).forEach(([,e])=>el.appendChild(e));note('已按時間排序（記得按儲存）')};
+     return `${c&&MYZH.l[c.lg]||''}👉🏻${String((+m[1]+off)%24).padStart(2,'0')}:${m[2]} ${z(m[3],c,'h_ch')} – ${z(m[4],c,'a_ch')}${mask?'  ⚠️💤':' '+m[5]+(wr?(MK[r]||'⏳'):'')}`});return out.filter(x=>x!==null).join('\n')};
+   const hkd=new Set();for(const t of L)for(const l of t.split('\n')){const mm=l.replace(/^[\u4e00-\u9fff]{1,4}(?=👉)/u,'').replace(/^(👉🏻|👉|⚽|🔅|\s)+/u,'').match(/^(\d{1,2}:\d{2}) .+ – /u);if(mm)hkd.add(myHK({date:d,time:mm[1]}).slice(0,5))}
+   const yr=+d.slice(0,4),dl=k=>{const[mo,da]=k.split('/').map(Number),y=mo<+d.slice(5,7)?yr+1:yr,w='日一二三四五六'[new Date(Date.UTC(y,mo-1,da)).getUTCDay()];return {mo,da,w}};
+   const ks=[...hkd].sort((a,b)=>{const A=dl(a),B=dl(b);return (A.mo<+d.slice(5,7)?A.mo+12:A.mo)*100+A.da-((B.mo<+d.slice(5,7)?B.mo+12:B.mo)*100+B.da)});
+   let head=`${dt.getMonth()+1}月${dt.getDate()}日 (${'日一二三四五六'[dt.getDay()]})`;
+   if(ks.length===1){const a=dl(ks[0]);head=`${a.mo}月${a.da}日 (${a.w})`}else if(ks.length>1){const a=dl(ks[0]),b=dl(ks[ks.length-1]);head=`${a.mo}月${a.da}日 (${a.w}) 至 ${b.mo===a.mo?'':b.mo+'月'}${b.da}日 (${b.w})`}
+   lastHead=head;lastBlocks=L.map(t=>conv(t,false));lastRes=L.map(t=>conv(t,true));lastMask=L.map(t=>conv(t,false,true));$('myTxt').value=fillT(tpl()[withRes?'res':'sel'],head,(withRes?lastRes:lastBlocks).join('\n\n'));$('myResBox').replaceChildren();$('myOut').hidden=false};
+  $('myRes').onclick=()=>msg(true);
+  // 發送頁：每個群組一個版本（免費＝第一條 A 級或第一條；付費＝全部），複製→開啟群組→按「已發送」記錄（存在這部裝置，可匯出 CSV）
+  const GK='pp_groups',SK2='pp_sent';const ld=(k,dv)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||dv}catch(e){return dv}};const svk=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const sha=async t=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}catch(e){return ''}};
+  $('mySendBtn').onclick=()=>{const box=$('mySend');if(!box.hidden){box.hidden=true;return}box.hidden=false;drawSend()};
+  const limLab=v=>v==='all'?'全部':v+' 條';
+  // 開啟分享：私人網站直接開 WhatsApp（電腦＝WhatsApp Web，手機＝WhatsApp app）；在 Claude 版內會被擋，改為複製訊息
+  const inClaude=/claudeusercontent\.com$|claude\.ai$/.test(location.hostname);
+  const copyT=t=>(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>true,()=>{try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}});
+  const openShare=async(link,text)=>{const tg=/t\.me\//.test(link||''),t=encodeURIComponent(text);
+   if(inClaude){const ok=await copyT(text);note(ok?'Claude 版不能直接開 WhatsApp：訊息已複製，請到 WhatsApp 群組貼上（已記錄）':'Claude 版不能直接開 WhatsApp，請用私人網站');return ok}
+   const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+   const u=tg?'https://t.me/share/url?url=%20&text='+t:mob?'https://wa.me/?text='+t:'https://web.whatsapp.com/send?text='+t;
+   const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(e){}}return !!w};
+  const logIt=async(name,tier,text)=>{const L=ld(SK2,[]);L.push({at:new Date().toISOString(),date:d,group:name,tier,hash:await sha(text),text});svk(SK2,L.slice(-2000));drawLog()};
+  const ldG=()=>ld(GK,[{name:'免費頻道',lim:1,link:''},{name:'付費會員社群',lim:'all',link:''}]).map(g=>g.lim==null?Object.assign({},g,{lim:g.tier==='free'?1:'all'}):g);
+  function drawSend(){const box=$('mySend');const G=ldG();
+   msg(false);$('myOut').hidden=true;
+   const els=[...$('myA').children];const ai=els.findIndex(e=>e.querySelector('.myg').textContent==='A');const fi=ai>=0?ai:0;
+   box.replaceChildren();const h=document.createElement('div');h.className='myh';h.textContent='發送到群組（圓點揀要公開的貼士；沒有揀的只顯示時間、聯賽和球隊，貼士以 ⚠️💤 代替 → 按「用 WhatsApp 發送」→ 揀群組 → 發送；開啟成功會自動記錄）';box.appendChild(h);
+   G.forEach((g,gi)=>{const card=document.createElement('div');card.className='mysg';
+    const top=document.createElement('div');top.className='mysgt';
+    const nm=document.createElement('input');nm.value=g.name;nm.className='mysi';nm.onchange=()=>{G[gi].name=nm.value;svk(GK,G);drawTpl()};
+    // 貼士數量鎖：1／自訂數量／全部
+    const lk=document.createElement('select');lk.className='mysi';lk.title='貼士數';[['1','貼士數：1 條'],['n','貼士數：自訂'],['all','貼士數：全部']].forEach(([v,l])=>lk.add(new Option(l,v)));lk.value=g.lim==='all'?'all':+g.lim===1?'1':'n';
+    const nu=document.createElement('input');nu.type='number';nu.min='1';nu.className='mysi mynum';nu.value=typeof g.lim==='number'&&g.lim>1?g.lim:2;nu.hidden=lk.value!=='n';
+    const setL=()=>{G[gi].lim=lk.value==='all'?'all':lk.value==='1'?1:Math.max(1,Math.round(+nu.value||2));svk(GK,G);drawSend()};lk.onchange=setL;nu.onchange=setL;
+    const ln=document.createElement('input');ln.placeholder='群組連結（只作記錄；填 t.me 連結就會用 Telegram 發送）';ln.value=g.link||'';ln.className='mysi mysl';ln.onchange=()=>{G[gi].link=ln.value.trim();svk(GK,G)};
+    const del=document.createElement('button');del.type='button';del.textContent='刪除';del.onclick=()=>{G.splice(gi,1);svk(GK,G);drawSend()};
+    top.append(nm,lk,nu,ln,del);card.appendChild(top);
+    const cap=g.lim==='all'?Infinity:+g.lim,blocks=lastBlocks.slice(),sel=blocks.map((_,i)=>cap===Infinity?true:cap===1?i===fi:i<cap);
+    const compose=()=>fillT(gTpl(g),lastHead,blocks.map((b,i)=>sel[i]?b:lastMask[i]).join('\n\n'));
+    const capL=document.createElement('p');capL.className='mycap';const lst=document.createElement('div');const rows=[];
+    blocks.forEach((bk,i)=>{const r=document.createElement('label'),cb=document.createElement('input'),tx2=document.createElement('div');cb.type='checkbox';cb.className='mydot';tx2.className='mysx';
+     cb.onchange=()=>{sel[i]=cb.checked;refresh()};r.append(cb,tx2);lst.appendChild(r);rows.push([r,cb,tx2])});
+    const refresh=()=>{const n=sel.filter(Boolean).length,full=n>=cap;
+     rows.forEach(([r,cb,tx2],i)=>{cb.checked=sel[i];cb.disabled=!sel[i]&&full;tx2.textContent=sel[i]?blocks[i]:lastMask[i];r.className='mysr'+(sel[i]?'':' off')});
+     capL.textContent=`已揀 ${n}／${cap===Infinity?'全部 '+blocks.length:cap} 條`+(full&&cap!==Infinity?'（已到上限）':'')};
+    refresh();if(!blocks.length){lst.className='rcn';lst.textContent='分享清單是空的。'}card.append(capL,lst);
+    const bt=document.createElement('div');bt.className='mybt';
+    const b1=document.createElement('button');b1.type='button';b1.textContent='複製';b1.onclick=()=>{const t=compose();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>note('已複製「'+G[gi].name+'」'),()=>note('這裡不能自動複製，請用私人網站'))};
+    const tg=/t\.me\//.test(G[gi].link||'');const b2=document.createElement('button');b2.type='button';b2.textContent=tg?'用 Telegram 發送':'用 WhatsApp 發送';
+    b2.onclick=async()=>{if(!sel.some(Boolean)){note('請先揀最少一條');return}const t=compose();if(!(await openShare(G[gi].link,t))){note('瀏覽器擋住了新視窗（未記錄）：請按「複製」再自己貼上，或改用私人網站');return}
+     await logIt(G[gi].name,limLab(G[gi].lim),t);if(!inClaude)note('已開啟並記錄：'+G[gi].name)};
+    bt.append(b1,b2);card.appendChild(bt);box.appendChild(card)});
+   const add=document.createElement('button');add.type='button';add.textContent='＋ 新增群組';add.onclick=()=>{G.push({name:'新群組',lim:'all',link:''});svk(GK,G);drawSend()};
+   const lg=document.createElement('div');lg.id='mySentLog';box.append(add,lg);drawLog();drawTpl()}
+  // 賽果：每個今日發過貼士的群組，只發它收過的那幾條的賽果（WhatsApp 每次只能分享一段訊息，所以每個群組一個按鈕）
+  $('myResSend').onclick=()=>{msg(true);const bx=$('myResBox');bx.replaceChildren();const G=ldG();
+   const sent=ld(SK2,[]).filter(r=>r.date===d&&r.tier!=='賽果');const last={};for(const r of sent)last[r.group]=r;const names=Object.keys(last);
+   if(!names.length){note('今日未有發送記錄，不知道要發去哪些群組');return}
+   const h=document.createElement('div');h.className='myh';h.textContent='發送賽果（每個群組只包括它收過的貼士）';bx.appendChild(h);
+   names.forEach(nmz=>{const idx=lastBlocks.map((b,i)=>last[nmz].text.includes(b)?i:-1).filter(i=>i>=0);
+    const t=fillT(tpl().res,lastHead,idx.map(i=>lastRes[i]).join('\n\n'));const g=G.find(g=>g.name===nmz)||{};
+    const b=document.createElement('button');b.type='button';b.textContent=`發送賽果到「${nmz}」（${idx.length} 條）`;b.disabled=!idx.length;
+    b.onclick=async()=>{if(!(await openShare(g.link,t))){note('瀏覽器擋住了新視窗：請改用私人網站');return}await logIt(nmz,'賽果',t);b.textContent=`✓ 已開啟「${nmz}」`};
+    const w=document.createElement('div');w.className='mybt';w.appendChild(b);bx.appendChild(w)})};
+  function drawLog(){const lg=$('mySentLog');if(!lg)return;const L=ld(SK2,[]);lg.replaceChildren();const h=document.createElement('div');h.className='myh';h.textContent=`已發送記錄（這部裝置，共 ${L.length} 次）`;lg.appendChild(h);
+   const tb=document.createElement('table');tb.className='rct';const hr=tb.insertRow();['香港時間','分析日','群組','版本','指紋',''].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.appendChild(th)});
+   const two=(b,lab,fn)=>{b.type='button';b.textContent=lab;b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok='1';b.textContent='確定？';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=lab}},3000);return}fn()}};
+   L.forEach((r,i)=>r._i=i);
+   for(const r of L.slice(-15).reverse()){const tr=tb.insertRow();const t=new Date(new Date(r.at).getTime()+8*3600e3);[`${t.getUTCMonth()+1}/${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2,'0')}:${String(t.getUTCMinutes()).padStart(2,'0')}`,r.date,r.group,{free:'免費',paid:'付費',vip:'VIP'}[r.tier]||r.tier,r.hash].forEach(x=>{tr.insertCell().textContent=x});
+    const db=document.createElement('button');two(db,'刪除',()=>{const M=ld(SK2,[]);M.splice(r._i,1);svk(SK2,M);drawLog();note('已刪除一筆記錄')});tr.insertCell().appendChild(db)}
+   lg.appendChild(tb);const ex=document.createElement('button');ex.type='button';ex.textContent='匯出全部記錄（CSV）';ex.onclick=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const csv='\ufeffat_utc,analysis_date,group,tier,hash,text\n'+L.map(r=>[r.at,r.date,r.group,r.tier,r.hash,r.text].map(q).join(',')).join('\n');
+    try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='xgpredict90_sent_'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+    (navigator.clipboard?navigator.clipboard.writeText(csv):Promise.reject()).then(()=>note('已匯出；同時已複製，可直接貼到 Excel 或 Google Sheets'),()=>note('已匯出（如果沒有下載，請用私人網站）'))};
+   const ca=document.createElement('button');two(ca,'清除全部記錄',()=>{svk(SK2,[]);drawLog();note('已清除全部記錄')});const bb=document.createElement('div');bb.className='mybt';bb.append(ex,ca);lg.appendChild(bb)}
   $('myCopy').onclick=()=>{const t=$('myTxt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>note('已複製'),()=>{try{document.execCommand('copy');note('已複製')}catch(e){note('請手動複製')}})}}
  // 戰績
  if(!R){$('mystat').textContent='「我的規則」戰績暫時未能載入。';return}
