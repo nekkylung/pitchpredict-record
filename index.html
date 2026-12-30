@@ -38,7 +38,7 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 #myGen,#myRes{background:#15803d;color:#fff;border-color:#15803d}#myTxt{width:100%;box-sizing:border-box;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
 @media (min-width:900px){.rcp.myp{left:auto;right:0;top:0;bottom:0;width:var(--myw,520px);max-height:none;height:100vh;border-radius:0;border-width:0 0 0 1px;box-sizing:border-box;padding-left:18px}.mygrip{position:absolute;left:0;top:0;bottom:0;width:10px;cursor:ew-resize;background:linear-gradient(90deg,#e2e8f0 0 3px,transparent 3px)}.mygrip:hover{background:linear-gradient(90deg,#1f5fae 0 3px,transparent 3px)}}@media (max-width:899px){.mygrip{display:none}}
 .myupd{font-size:13px;margin:2px 0 6px;padding:6px 10px;border-radius:8px}.myupd.ok{background:#e8f5ee;color:#14532d}.myupd.bad{background:#fdecea;color:#8a1c1c}.myi{flex-wrap:nowrap}.mys{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.mys .myx{min-height:0;height:26px;width:28px;padding:0;line-height:26px;font-size:14px}.mys .myc{margin-top:0}.mys .myd{padding:0 6px;line-height:1.2}.myt{min-width:0}.mybg{align-items:center}.mypo.mypn{color:#94a3b8;border-style:dashed}.myb,.rcb,.lgb{width:88px;padding:9px 2px!important;font-size:13px!important;text-align:center;white-space:nowrap}.mydot{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;padding:0;min-height:0;align-self:flex-start;width:20px!important;height:20px!important;margin:1px 0 0;border:2px solid #94a3b8;border-radius:50%;background:#fff;cursor:pointer}.mydot:checked{border-color:#15803d;background:radial-gradient(circle,#15803d 0 5px,#fff 6px)}.mydot:disabled{opacity:.35;cursor:not-allowed}.mycap{font-size:12px;color:#475569;margin:4px 0 0}.mynum{width:64px}@media (min-width:900px){body:has(#myp:not([hidden])) .w{margin-left:max(0px,calc((100vw - var(--myw,520px) - 1240px)/2));margin-right:auto}}.mysr{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid #f1f5f9}.mysr.off .mysx{color:#64748b}.mytg{flex:none;width:28px;height:26px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:24px}.mysx{white-space:pre-wrap;font-size:13px;line-height:1.45}.mybl{font-size:12px;color:#64748b;min-width:30px}.myw{display:block;font-size:12px;color:#a15c07;margin:1px 0 3px;white-space:normal;user-select:none}.mysend{border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafc}.mysg{border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin:8px 0;background:#fff}.mysgt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mysi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:13px}.mysl{flex:1;min-width:220px}.myst{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;border:1px solid #e2e8f0;border-radius:6px;padding:6px}#mySendBtn{background:#1f5fae;color:#fff;border-color:#1f5fae}
-</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-30 07:45（德國時間）</div>
+</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2026-12-30 18:40（德國時間）</div>
 <style>
 .top{background:var(--g);color:#fff;padding:22px 0 18px}
 .top h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px}
@@ -468,6 +468,11 @@ function myRender(d,R){
  const OD=x=>+(x.hk||x.od)||0;  // 有馬會賠率就用馬會賠率
  const NOHK=L=>{for(const[c,x]of L){if(!x.hk)return x.hkwhy||(c.hkjc?'馬會無此盤':'未有馬會賠率資料')}return ''};
  const NW=L=>{const o={};for(const[c,x]of L)if(!x.hk)o[`${c.h} – ${c.a}`]=x.hkwhy||(c.hkjc?'馬會無此盤':'未有馬會賠率資料');return o};  // 每場各自的馬會提示（顯示在該場下面）
+ // 2026-12-30：等級及 1.40 下限按目前顯示的賠率（有馬會價用馬會價）逐條重新判斷；記錄不變
+ const PK=(c,x)=>{const l=String(x.lab).replace(/\s/g,'');let v=+x.pk||+(((c.my||[]).find(y=>y.t===x.t&&String(y.lab).replace(/\s/g,'')===l)||{}).pk)||0;
+  if(!v&&x.t==='精選'){const k=c.k||[],ou=c.ou||[];v={'主勝':k[0],'和局':k[1],'客勝':k[2]}[l]||(l==='大2.5'?ou[1]:l==='小2.5'&&ou[1]?100-ou[1]:0)||0}return +v||0};  // 找不到原選項：用分析卡的市場機率
+ const GR=(L,fb)=>{const[c,x]=L,pk=PK(c,x);return pk?myGrade(OD(x),pk):(OD(x)?myGrade(OD(x),0):fb)};
+ const LO=L=>{const o=OD(L[1]);return o&&o<1.4?`馬會價 ${f2(o)} 低於 1.40（規則不用）`:''};
  const legTxt=(c,x)=>`${MYZH.l[c.lg]||c.lg||''}👉🏻${c.time||''} ${c.h} – ${c.a} ${x.t==='精選'?'':x.t+' '}${x.lab} @${f2(OD(x))}`;
  // 已記錄（新規則）優先；沒有記錄的日子即時按同一規則預覽
  // 同一場同一類盤口（精選分勝負／大細）記錄過就不再出新選項，與 my_rules.py 一致（用戶 2026-12-29）
@@ -478,13 +483,13 @@ function myRender(d,R){
   const c=(D[d]||[]).find(c=>c.h===h&&c.a===a)||{lg,h,a,time:'',date:d};const x={t,lab,od};if(c.hkjc){const hv=hkOdds(c,x);x.hk=hv[0];x.hkwhy=hv[1]}return [c,x]};  // 分析更新後找不到原選項：照樣用馬會盤口計賠率
  for(const r of logged){const raw=r.legs.split(' ## ');const ls=raw.map(s=>s.slice(0,s.lastIndexOf('@')));ls.forEach(k=>{used.add(k);used.add('M:'+MKT(k))});
   const i2=ls.some(k=>k.startsWith('I2|'));
-  if(r.kind==='二串一'){raw.forEach((s,i)=>{const L=fromKey(s);items.push({id:r.kind+r.legs+'#'+i,i2:(L[0].lg||'')==='I2',nohk:NOHK([L]),nw:NW([L]),g:r.grade,res:L[1].res||'',t:`【單場】\n`+legTxt(...L)})})}  // 2026-12-30：已記錄的二串一拆成單場顯示（記錄不變）
+  if(r.kind==='二串一'){raw.forEach((s,i)=>{const L=fromKey(s);items.push({id:r.kind+r.legs+'#'+i,i2:(L[0].lg||'')==='I2',nohk:NOHK([L])||LO(L),nw:Object.assign(NW([L]),LO(L)?{[`${L[0].h} – ${L[0].a}`]:LO(L)}:{}),g:GR(L,r.grade),res:L[1].res||'',t:`【單場】\n`+legTxt(...L)})})}  // 2026-12-30：已記錄的二串一拆成單場顯示（記錄不變）
   else if(false){const L=raw.map(fromKey);items.push({id:r.kind+r.legs,i2,nohk:NOHK(L),nw:NW(L),g:r.grade,res:r.res,t:L.every(Boolean)?`【二串一】\n${L.slice().sort((p,q)=>(p[0].time||'').localeCompare(q[0].time||'')).map(([c,x])=>legTxt(c,x)).join('\n')}\n⚽總賠率 @${f2(L.reduce((p,[c,x])=>p*OD(x),1))}`:`【二串一】\n👉🏻${r.pick}\n⚽總賠率 @${f2(r.odds)}`})}
-  else{const L=fromKey(raw[0]);items.push({id:r.kind+r.legs,i2,nohk:NOHK([L]),nw:NW([L]),g:r.grade,res:r.res,t:`【單場】\n`+legTxt(...L)})}}
+  else{const L=fromKey(raw[0]);items.push({id:r.kind+r.legs,i2,nohk:NOHK([L])||LO(L),nw:Object.assign(NW([L]),LO(L)?{[`${L[0].h} – ${L[0].a}`]:LO(L)}:{}),g:GR(L,r.grade),res:r.res,t:`【單場】\n`+legTxt(...L)})}}
  const ord=it=>((it.t.match(/\d\d:\d\d/g)||['99:99']).sort()[0])+(it.t.includes('【二串一】')?'0':'1');
  const rest=[];let pv=false;const pool=[];
  for(const c of cs)for(const x of c.my){const k=key(c,x);if(used.has(k)||used.has('M:'+MKT(k))||!x.od||x.od<1.4)continue;
-  if(!logged.length&&x.od>=1.4){pv=true;items.push({id:'S'+k,i2:c.lg==='I2',nohk:NOHK([[c,x]]),nw:NW([[c,x]]),g:x.g||myGrade(x.od,x.pk),res:x.res,t:`【單場】\n${legTxt(c,x)}`})}
+  if(!logged.length&&x.od>=1.4){pv=true;items.push({id:'S'+k,i2:c.lg==='I2',nohk:NOHK([[c,x]])||LO([c,x]),nw:Object.assign(NW([[c,x]]),LO([c,x])?{[`${c.h} – ${c.a}`]:LO([c,x])}:{}),g:myGrade(OD(x),PK(c,x)),res:x.res,t:`【單場】\n${legTxt(c,x)}`})}
   else if(c.lg==='I2')rest.push([+x.pk||0,c,x]);else pool.push([+x.pk||0,c,x])}  // 二串一不夾意乙（用戶 2026-12-27）
  pool.sort((a,b)=>b[0]-a[0]);
  if(!logged.length){for(let i=0;i+1<pool.length;i+=2){pv=true;const[a,b]=[pool[i],pool[i+1]],g=[a[2].g||myGrade(a[2].od,a[2].pk),b[2].g||myGrade(b[2].od,b[2].pk)].sort()[1],
@@ -523,7 +528,7 @@ function myRender(d,R){
  const row=it=>{const e=document.createElement('div');e.className='myi'+RC(it.res);e.dataset.id=it.id;
   e.innerHTML=`<div class="mys"><span class="myd" title="拖動">☰</span><input type="checkbox" class="myc" title="勾選後可組成或拆開二串一"><button type="button" class="myx" title="移到另一欄">⇅</button></div><span class="myg g${it.g}">${it.g||'–'}</span><div class="myt" contenteditable="true"></div>`;
   const nw=it.nw||{};e.dataset.nw=JSON.stringify(nw);const tt=e.querySelector('.myt'),ls=String(it.t||'').split('\n');
-  ls.forEach((l,i)=>{const k=Object.keys(nw).find(k=>l.includes(k));if(k){tt.appendChild(document.createTextNode(l));const w=document.createElement('span');w.className='myw';w.contentEditable='false';w.textContent='⚠ '+nw[k]+'（顯示市場價）';tt.appendChild(w)}
+  ls.forEach((l,i)=>{const k=Object.keys(nw).find(k=>l.includes(k));if(k){tt.appendChild(document.createTextNode(l));const w=document.createElement('span');w.className='myw';w.contentEditable='false';w.textContent='⚠ '+nw[k]+(/低於 1\.40/.test(nw[k])?'':'（顯示市場價）');tt.appendChild(w)}
    else tt.appendChild(document.createTextNode(l+(i<ls.length-1?'\n':'')))});return e};
  const tx=e=>e.querySelector('.myt').innerText.split('\n').filter(l=>!l.startsWith('⚠ ')).join('\n').trim();  // 文字（不包括馬會提示）
  const fill=(el,a)=>{if(!el)return;el.innerHTML='';a.forEach(it=>el.appendChild(row(it)))};fill($('myA'),A);fill($('myB'),B);fill($('myH'),H);
