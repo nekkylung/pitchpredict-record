@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>xGPredict90 分析日曆</title>
+<script>try{if(localStorage.getItem("pp_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%20160%22%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2280%22%20r%3D%2276%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M85%2014A66%2066%200%200%201%2085%20146%22%20fill%3D%22none%22%20stroke%3D%22%2316A34A%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M75%20146A66%2066%200%200%201%2075%2014%22%20fill%3D%22none%22%20stroke%3D%22%230B1220%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22/%3E%3Ctext%20x%3D%2280%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2258%22%20fill%3D%22%230B1220%22%3ExG%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="足球賽前分析卡合集：本週末 14 個歐洲聯賽每場比賽的完整分析卡，包括重點摘要、紅綠燈警告、攻防實力、近況、入球分佈、模型對市場、主客場、聯賽與球隊風格、效率指標和數據來源。先在列表按日期和聯賽找比賽，點擊打開整張卡。">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -37,8 +38,8 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 .myc{margin-top:6px;width:18px;height:18px;flex:none}.myx{border:0;background:#f1f5f9;border-radius:6px;cursor:pointer;padding:2px 8px}.mybt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.mybt button,#myCopy{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
 #myGen,#myRes{background:#15803d;color:#fff;border-color:#15803d}#myTxt{width:100%;box-sizing:border-box;font-size:14px;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
 @media (min-width:900px){.rcp.myp{left:auto;right:0;top:0;bottom:0;width:var(--myw,520px);max-height:none;height:100vh;border-radius:0;border-width:0 0 0 1px;box-sizing:border-box;padding-left:18px}.mygrip{position:absolute;left:0;top:0;bottom:0;width:10px;cursor:ew-resize;background:linear-gradient(90deg,#e2e8f0 0 3px,transparent 3px)}.mygrip:hover{background:linear-gradient(90deg,#1f5fae 0 3px,transparent 3px)}}@media (max-width:899px){.mygrip{display:none}}
-.myupd{font-size:13px;margin:2px 0 6px;padding:6px 10px;border-radius:8px}.myupd.ok{background:#e8f5ee;color:#14532d}.myupd.bad{background:#fdecea;color:#8a1c1c}.myi{flex-wrap:nowrap}.mys{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.mys .myx{min-height:0;height:26px;width:28px;padding:0;line-height:26px;font-size:14px}.mys .myc{margin-top:0}.mys .myd{padding:0 6px;line-height:1.2}.myt{min-width:0}.mybg{align-items:center}.mypo.mypn{color:#94a3b8;border-style:dashed}.myb,.rcb,.lgb{width:88px;padding:9px 2px!important;font-size:13px!important;text-align:center;white-space:nowrap}.mydot{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;padding:0;min-height:0;align-self:flex-start;width:20px!important;height:20px!important;margin:1px 0 0;border:2px solid #94a3b8;border-radius:50%;background:#fff;cursor:pointer}.mydot:checked{border-color:#15803d;background:radial-gradient(circle,#15803d 0 5px,#fff 6px)}.mydot:disabled{opacity:.35;cursor:not-allowed}.mycap{font-size:12px;color:#475569;margin:4px 0 0}.mynum{width:64px}@media (min-width:900px){body:has(#myp:not([hidden])) .w{margin-left:max(0px,calc((100vw - var(--myw,520px) - 1240px)/2));margin-right:auto}}.mysr{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid #f1f5f9}.mysr.off .mysx{color:#64748b}.mytg{flex:none;width:28px;height:26px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:24px}.mysx{white-space:pre-wrap;font-size:13px;line-height:1.45}.mybl{font-size:12px;color:#64748b;min-width:30px}.myw{display:block;font-size:12px;color:#a15c07;margin:1px 0 3px;white-space:normal;user-select:none}.mysend{border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafc}.mysg{border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin:8px 0;background:#fff}.mysgt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mysi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:13px}.mysl{flex:1;min-width:220px}.myst{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;border:1px solid #e2e8f0;border-radius:6px;padding:6px}#mySendBtn{background:#1f5fae;color:#fff;border-color:#1f5fae}
-</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2027-01-01 18:40（德國時間）</div>
+.myupd{font-size:13px;margin:2px 0 6px;padding:6px 10px;border-radius:8px}.myupd.ok{background:#e8f5ee;color:#14532d}.myupd.bad{background:#fdecea;color:#8a1c1c}.myi{flex-wrap:nowrap}.mys{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.mys .myx{min-height:0;height:26px;width:28px;padding:0;line-height:26px;font-size:14px}.mys .myc{margin-top:0}.mys .myd{padding:0 6px;line-height:1.2}.myt{min-width:0}.mybg{align-items:center}.mypo.mypn{color:#94a3b8;border-style:dashed}.myb,.rcb,.lgb{width:88px;padding:9px 2px!important;font-size:13px!important;text-align:center;white-space:nowrap}.mydot{appearance:none;-webkit-appearance:none;flex:none;box-sizing:border-box;padding:0;min-height:0;align-self:flex-start;width:20px!important;height:20px!important;margin:1px 0 0;border:2px solid #94a3b8;border-radius:50%;background:#fff;cursor:pointer}.mydot:checked{border-color:#15803d;background:radial-gradient(circle,#15803d 0 5px,#fff 6px)}.mydot:disabled{opacity:.35;cursor:not-allowed}.mycap{font-size:12px;color:#475569;margin:4px 0 0}.mynum{width:64px}@media (min-width:900px){body:has(#myp:not([hidden])) .w{margin-left:max(0px,calc((100vw - var(--myw,520px) - 1240px)/2));margin-right:auto;max-width:min(1240px,calc(100vw - var(--myw,520px) - 24px))}}.mysr{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-top:1px solid #f1f5f9}.mysr.off .mysx{color:#64748b}.mytg{flex:none;width:28px;height:26px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;font-weight:700;font-size:15px;line-height:24px}.mysx{white-space:pre-wrap;font-size:13px;line-height:1.45}.mybl{font-size:12px;color:#64748b;min-width:30px}.myw{display:block;font-size:12px;color:#a15c07;margin:1px 0 3px;white-space:normal;user-select:none}.mysend{border:1px solid #cbd5e1;border-radius:10px;padding:10px;margin:8px 0;background:#f8fafc}.mysg{border:1px solid #e2e8f0;border-radius:8px;padding:8px;margin:8px 0;background:#fff}.mysgt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mysi{border:1px solid #cbd5e1;border-radius:6px;padding:5px 8px;font-size:13px}.mysl{flex:1;min-width:220px}.myst{width:100%;box-sizing:border-box;margin-top:6px;font-size:13px;border:1px solid #e2e8f0;border-radius:6px;padding:6px}#mySendBtn{background:#1f5fae;color:#fff;border-color:#1f5fae}
+</style></head><body><div style="background:#1f2a33;color:#fff;padding:8px 16px;font-size:14px;text-align:center">公開戰績版：只顯示已開賽的比賽。每項貼士在開賽前記錄，並以 SHA-256 雜湊鏈驗證（左下角「📊 戰績」）。更新：2027-01-02 07:45（德國時間）</div>
 <style>
 .top{background:var(--g);color:#fff;padding:22px 0 18px}
 .top h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px}
@@ -48,7 +49,7 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 .ctl button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .ctl input{flex:1 1 160px}
 </style>
-<header class="top"><div class="w"><h1 class="brand"><svg viewBox="0 0 160 160" role="img" aria-label="xGPredict90"><path d="M85 12.2A68 68 0 0 1 85 147.8" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M75 147.8A68 68 0 0 1 75 12.2" fill="none" stroke="#0B1220" stroke-width="13" stroke-linecap="round"/><text x="80" y="90" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="52" fill="#fff">xG</text><text x="80" y="120" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="22" fill="#0B1220">90'</text></svg><span class="wm"><span class="xg">xG</span>Pred<span class="ti">ı<svg viewBox="0 0 104 52" aria-hidden="true"><path d="M40 4L20 22M40 4L60 22M20 22L8 40M20 22L32 40M60 22L64 42M60 22L86 40" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="4" r="4.5" fill="#0B1220"/><circle cx="20" cy="22" r="4" fill="#0B1220"/><circle cx="60" cy="22" r="4" fill="#0B1220"/><circle cx="8" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="32" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="86" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="64" cy="44" r="7" fill="#fff"/></svg></span>ct<span class="b90">90</span></span><span class="sub">分析日曆</span></h1><p>每天開賽前生成的分析卡按日期存放。點日子看當天全部比賽；已完場的比賽會顯示賽果，以及當日候選有沒有中。賽果先取自 football-data；未有的話，用每日檢討已在網上核實（至少 2 個來源）的比分，並標明「網上核實」。</p></div></header>
+<header class="top"><button type="button" class="thb" id="thb" onclick="(function(b){var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('pp_theme',d?'dark':'light')}catch(e){}b.textContent=d?'☀️ 日間':'🌙 夜間'})(this)">🌙 夜間</button><div class="w"><h1 class="brand"><svg viewBox="0 0 160 160" role="img" aria-label="xGPredict90"><path d="M85 12.2A68 68 0 0 1 85 147.8" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M75 147.8A68 68 0 0 1 75 12.2" fill="none" stroke="#0B1220" stroke-width="13" stroke-linecap="round"/><text x="80" y="90" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="52" fill="#fff">xG</text><text x="80" y="120" text-anchor="middle" font-family="Space Grotesk,Inter,sans-serif" font-weight="700" font-size="22" fill="#0B1220">90'</text></svg><span class="wm"><span class="xg">xG</span>Pred<span class="ti">ı<svg viewBox="0 0 104 52" aria-hidden="true"><path d="M40 4L20 22M40 4L60 22M20 22L8 40M20 22L32 40M60 22L64 42M60 22L86 40" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="4" r="4.5" fill="#0B1220"/><circle cx="20" cy="22" r="4" fill="#0B1220"/><circle cx="60" cy="22" r="4" fill="#0B1220"/><circle cx="8" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="32" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="86" cy="41" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="64" cy="44" r="7" fill="#fff"/></svg></span>ct<span class="b90">90</span></span><span class="sub">分析日曆</span></h1><p>每天開賽前生成的分析卡按日期存放。點日子看當天全部比賽；已完場的比賽會顯示賽果，以及當日候選有沒有中。賽果先取自 football-data；未有的話，用每日檢討已在網上核實（至少 2 個來源）的比分，並標明「網上核實」。</p></div></header>
 <style>
 .calh{display:flex;align-items:center;gap:8px;padding:14px 0 8px}
 .calh h2{flex:1;margin:0;font-size:24px;text-align:center}
@@ -187,6 +188,66 @@ button,select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid
 .alarm{background:#fdecea;color:#7a1d16;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:14px}
 @media(max-width:600px){.dp table,.dp tbody,.dp tr,.dp td{display:block}.dp thead{display:none}.dp tr{padding:8px 0;border-bottom:1px solid var(--line)}.dp td{border:0;padding:2px 0}.dp td::before{content:attr(data-l)"：";color:var(--mut)}}
 .ah.mk{font-weight:600}.ah.mk .tr{outline:2px solid var(--ink);outline-offset:1px}
+
+/* 夜間模式（2027-01-02）：只改顏色，不改排版；預設日間 */
+html.dark{color-scheme:dark;--bg:#0f1418;--ink:#e6e9ec;--mut:#a3adb6;--mist:#143527;--line:#2f3a44;--red:#f87171}html.dark body{background:var(--bg);color:var(--ink)}html.dark input,html.dark select,html.dark textarea{background:#1c242b;color:#e6e9ec;border-color:#3a4651}html.dark a{color:#7dd3fc}.top{position:relative}.thb{position:absolute;right:16px;top:12px;z-index:5;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:18px;padding:5px 12px;font-size:13px;cursor:pointer}
+html.dark .xpc{border:1px solid #3a4651;color:#c3cad1;background:#161c21}
+html.dark .xpc.push{color:#8592a0}
+html.dark .warn{color:#e6e9ec;background:repeating-linear-gradient(135deg,#ffd400 0 8px,#5c4d0a 8px 16px)}
+html.dark .tip{color:#d0d6dc;background:#161c21}
+html.dark .dots i.yw{background:#1b4633!important;box-shadow:inset 0 0 0 1px #236b4a}
+html.dark .dots i.x{background:#2f3a44!important}
+html.dark .lgp{background:#161c21}
+html.dark .rvb{background:#1c242b;border-color:#2b3f55}
+html.dark .rcp{background:#161c21}
+html.dark .mynav button{border:1px solid #3a4651;background:#161c21}
+html.dark .mypk{border:1px solid #3a4651;background:#1c242b}
+html.dark .mypc{border-bottom:1px solid #2f3a44}
+html.dark .mypo{border:1px solid #3a4651;background:#161c21}
+html.dark .myl{border:1px dashed #3a4651}
+html.dark .myi{background:#161c21;border:1px solid #2f3a44}
+html.dark .myd{color:#a3adb6}
+html.dark .myt:focus{background:#1c242b}
+html.dark .myx{background:#222b33}
+html.dark .mybt button,html.dark #myCopy{border:1px solid #3a4651;background:#161c21}
+html.dark #myTxt{border:1px solid #3a4651}
+html.dark .mygrip{background:linear-gradient(90deg,#2f3a44 0 3px,transparent 3px)}
+html.dark .myupd.ok{background:#143527;color:#86efac}
+html.dark .myupd.bad{background:#3d1a1a;color:#fca5a5}
+html.dark .mypo.mypn{color:#8592a0}
+html.dark .mydot{background:#161c21}
+html.dark .mydot:checked{background:radial-gradient(circle,#15803d 0 5px,#161c21 6px)}
+html.dark .mycap{color:#a3adb6}
+html.dark .mysr{border-top:1px solid #222b33}
+html.dark .mysr.off .mysx{color:#a3adb6}
+html.dark .mytg{border:1px solid #3a4651;background:#161c21}
+html.dark .mybl{color:#a3adb6}
+html.dark .myw{color:#fbbf24}
+html.dark .mysend{border:1px solid #3a4651;background:#1c242b}
+html.dark .mysg{border:1px solid #2f3a44;background:#161c21}
+html.dark .mysi{border:1px solid #3a4651}
+html.dark .myst{border:1px solid #2f3a44}
+html.dark .wm .xg{color:#e6e9ec}
+html.dark .cal span.e{color:#7d8891;background:#1c242b}
+html.dark .cal a{border-color:#1b4633}
+html.dark .cal .pd{color:#fbbf24}
+html.dark .cal .hr{color:#34d399}
+html.dark .sc.p{color:#fbbf24}
+html.dark .rb.p{background:#3a2f12}
+html.dark .undc{color:#a3adb6;background:#222b33;border:1px solid #3a4651}
+html.dark .csq th,html.dark .csq td{border:1px solid #2f3a44}
+html.dark .csq thead th,html.dark .csq tbody th{background:#1c242b}
+html.dark .mcs td{border:1px solid #2f3a44}
+html.dark .vec{color:#93c5fd;background:#172a40}
+html.dark .oc{color:#93c5fd}
+html.dark .vbox{background:#172a40}
+html.dark .pick.y{background:#143527}
+html.dark .pick.n{background:#1c242b;border:1px solid #3a4651}
+html.dark .dots i.x{background:#3a4651}
+html.dark .dp.ref{background:#1c242b}
+html.dark .alarm{background:#3d1a1a}
+html.dark [style*="color:#8a5a00"]{color:#fbbf24!important}
+html.dark [style*="color: #8a5a00"]{color:#fbbf24!important}
 </style>
 <div class="bar"><div class="w"><button id="back">← 當日列表</button><span id="pos"></span><button id="prev" aria-label="上一場">‹</button><button id="next" aria-label="下一場">›</button></div></div>
 <article class="w card" id="card"></article>
@@ -698,4 +759,4 @@ function openRec(){const $=id=>document.getElementById(id),esc=x=>String(x??'').
  const R=d.recent.slice(0,40);h+=`<table class="rct"><caption>最近記錄</caption><tr><th>日期</th><th>比賽</th><th>類別</th><th>選項</th><th>賠率</th><th>賽果</th></tr>`+R.map(r=>`<tr><td>${esc(r.date.slice(5))} ${esc(r.time)}</td><td>${esc(r.home)} – ${esc(r.away)}</td><td>${esc(r.type)}</td><td>${esc(r.pick)}</td><td>${r.odds?'@'+(+r.odds).toFixed(2):''}</td><td class="${['中','贏','贏半'].includes(r.res)?'pos':r.res==='走'?'':r.res?'neg':''}">${esc(r.res||'未有')}</td></tr>`).join('')+'</table>';
  $('rcbody').innerHTML=h}).catch(()=>{$('rcbody').textContent='戰績暫時未能載入。'})}
 </script>
-<button type="button" class="rcb" onclick="openRec()">📊 戰績</button><div class="rcp" id="rcp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">戰績（賽前記錄，只可追加）</div><div id="rcbody">載入中…</div></div><div class="rcp myp" id="myp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">我的規則（另外顯示，不影響原有貼士）</div><div id="mybody"></div></div></body></html>
+<button type="button" class="rcb" onclick="openRec()">📊 戰績</button><div class="rcp" id="rcp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">戰績（賽前記錄，只可追加）</div><div id="rcbody">載入中…</div></div><div class="rcp myp" id="myp" hidden><button type="button" class="lgx" onclick="this.parentElement.hidden=true">✕</button><div class="lgt">我的規則（另外顯示，不影響原有貼士）</div><div id="mybody"></div></div><script>try{if(document.documentElement.classList.contains("dark"))document.getElementById("thb").textContent="☀️ 日間"}catch(e){}</script></body></html>
